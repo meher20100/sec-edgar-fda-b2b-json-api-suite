@@ -1,24 +1,24 @@
-# Automating Shopify Product Catalog, Pricing & Competitor Monitoring in Python & Claude MCP (Nov 27, 2026)
+# Automating B2B Domain Contact Enrichment & Website Tech Stack Fingerprinting in Python & Claude MCP (Nov 29, 2026)
 
-**Read on Dev.to:** [https://dev.to/mehdadsharifi/automating-shopify-product-catalog-pricing-competitor-monitoring-in-python-claude-mcp-nov-27-3o3j](https://dev.to/mehdadsharifi/automating-shopify-product-catalog-pricing-competitor-monitoring-in-python-claude-mcp-nov-27-3o3j)
+**Read on Dev.to:** [https://dev.to/mehdadsharifi/automating-b2b-domain-contact-enrichment-website-tech-stack-fingerprinting-in-python-claude-mcp-5hlg](https://dev.to/mehdadsharifi/automating-b2b-domain-contact-enrichment-website-tech-stack-fingerprinting-in-python-claude-mcp-5hlg)
 
-Extracting and normalizing **Shopify Product Catalog, Pricing & Competitor Monitoring** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **extracting complete Shopify product catalogs, compare-at discounts %, SKUs, and live stock status**.
+Extracting and normalizing **B2B Domain Contact Enrichment & Website Tech Stack Fingerprinting** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **enriching company domains with verified emails, phone numbers, LinkedIn/X links, and detected tech stacks**.
 
-Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[Shopify Store Spy, Product Catalog & Price Scraper API](https://apify.com/mehdad-datalabs/shopify-store-spy-product-catalog-price-b2b-scraper)** by **Mehdad DataLabs**.
+Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[B2B Website Email, Phone, Social Links & Tech Stack API](https://apify.com/mehdad-datalabs/b2b-website-email-phone-social-links-tech-stack-scraper)** by **Mehdad DataLabs**.
 
 ---
 
-## Live Market & Regulatory Activity Snapshot (Nov 27, 2026)
+## Live Market & Regulatory Activity Snapshot (Nov 29, 2026)
 
-Here is a live sample of recent activity across tracked benchmark tickers (SHOP, AMZN, AAPL, NVDA):
+Here is a live sample of recent activity across tracked benchmark tickers (HUBS, CRM, NET, DDOG):
 
-**1. SHOPIFY INC. (SHOP)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-11-13)
+**1. HUBSPOT INC (HUBS)** — Industry: Services-Prepackaged Software | Latest Filing: Form 144 (Filed: 2026-11-25)
 
-**2. AMAZON COM INC (AMZN)** — Industry: Retail-Catalog & Mail-Order Houses | Latest Filing: Form 4 (Filed: 2026-11-24)
+**2. Salesforce, Inc. (CRM)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-11-23)
 
-**3. Apple Inc. (AAPL)** — Industry: Electronic Computers | Latest Filing: Form 144 (Filed: 2026-11-27)
+**3. Cloudflare, Inc. (NET)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-11-24)
 
-**4. NVIDIA CORP (NVDA)** — Industry: Semiconductors & Related Devices | Latest Filing: Form 4 (Filed: 2026-11-23)
+**4. Datadog, Inc. (DDOG)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-11-24)
 
 ---
 
@@ -30,7 +30,7 @@ Install the official Python client:
 pip install apify-client pandas
 ```
 
-Call the **[Shopify Store Spy, Product Catalog & Price Scraper API](https://apify.com/mehdad-datalabs/shopify-store-spy-product-catalog-price-b2b-scraper)** endpoint directly from Python:
+Call the **[B2B Website Email, Phone, Social Links & Tech Stack API](https://apify.com/mehdad-datalabs/b2b-website-email-phone-social-links-tech-stack-scraper)** endpoint directly from Python:
 
 ```python
 from apify_client import ApifyClient
@@ -39,7 +39,7 @@ import pandas as pd
 client = ApifyClient("YOUR_APIFY_API_TOKEN")
 
 # Run the Actor and wait for results
-run = client.actor("mehdad-datalabs/shopify-store-spy-product-catalog-price-b2b-scraper").call()
+run = client.actor("mehdad-datalabs/b2b-website-email-phone-social-links-tech-stack-scraper").call()
 
 # Load clean JSON records into a Pandas DataFrame
 items = client.dataset(run["defaultDatasetId"]).list_items().items
@@ -53,11 +53,11 @@ print(df.head())
 
 This Actor is natively compatible with Apify's **Model Context Protocol (MCP)** server (`@apify/actors-mcp-server`). You can also trigger it on a daily schedule inside **n8n, Make, Clay, or Zapier** to route real-time alerts into Slack, Telegram, HubSpot, or Google Sheets.
 
-**1. Live API Playground:** [Shopify Store Spy, Product Catalog & Price Scraper API](https://apify.com/mehdad-datalabs/shopify-store-spy-product-catalog-price-b2b-scraper)
+**1. Live API Playground:** [B2B Website Email, Phone, Social Links & Tech Stack API](https://apify.com/mehdad-datalabs/b2b-website-email-phone-social-links-tech-stack-scraper)
 
-**2. Related API:** [Greenhouse & Lever Tech Jobs & B2B Hiring Intent API](https://apify.com/mehdad-datalabs/greenhouse-lever-tech-jobs-hiring-intent-b2b-scraper)
+**2. Related API:** [Y Combinator (YC) Startup Directory & B2B Lead Scraper API](https://apify.com/mehdad-datalabs/y-combinator-yc-startup-directory-b2b-lead-scraper)
 
-**3. Related API:** [B2B Website Email, Phone, Social Links & Tech Stack API](https://apify.com/mehdad-datalabs/b2b-website-email-phone-social-links-tech-stack-scraper)
+**3. Related API:** [Tech Startup Launches (Show HN) & Hiring B2B Lead API](https://apify.com/mehdad-datalabs/tech-startup-launches-hackernews-b2b-lead-scraper)
 
 **4. Open-Source Python SDK & Full 41-API Directory on GitHub:** [https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite](https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite)
 
