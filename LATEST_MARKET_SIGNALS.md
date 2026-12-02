@@ -1,24 +1,24 @@
-# Automating B2B Domain Contact Enrichment & Website Tech Stack Fingerprinting in Python & Claude MCP (Nov 29, 2026)
+# Automating Podcast Host Email Extraction from Apple Podcasts & RSS Feeds in Python & Claude MCP (Dec 02, 2026)
 
-**Read on Dev.to:** [https://dev.to/mehdadsharifi/automating-b2b-domain-contact-enrichment-website-tech-stack-fingerprinting-in-python-claude-mcp-5hlg](https://dev.to/mehdadsharifi/automating-b2b-domain-contact-enrichment-website-tech-stack-fingerprinting-in-python-claude-mcp-5hlg)
+**Read on Dev.to:** [https://dev.to/mehdadsharifi/automating-podcast-host-email-extraction-from-apple-podcasts-rss-feeds-in-python-claude-mcp-4old](https://dev.to/mehdadsharifi/automating-podcast-host-email-extraction-from-apple-podcasts-rss-feeds-in-python-claude-mcp-4old)
 
-Extracting and normalizing **B2B Domain Contact Enrichment & Website Tech Stack Fingerprinting** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **enriching company domains with verified emails, phone numbers, LinkedIn/X links, and detected tech stacks**.
+Extracting and normalizing **Podcast Host Email Extraction from Apple Podcasts & RSS Feeds** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **extracting verified podcast host emails (itunes:email) and episode counts for PR guest booking and sponsorships**.
 
-Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[B2B Website Email, Phone, Social Links & Tech Stack API](https://apify.com/mehdad-datalabs/b2b-website-email-phone-social-links-tech-stack-scraper)** by **Mehdad DataLabs**.
+Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[B2B Podcast Host Email, Guest & Sponsorship Lead API](https://apify.com/mehdad-datalabs/b2b-podcast-host-email-guest-sponsorship-lead-scraper)** by **Mehdad DataLabs**.
 
 ---
 
-## Live Market & Regulatory Activity Snapshot (Nov 29, 2026)
+## Live Market & Regulatory Activity Snapshot (Dec 02, 2026)
 
-Here is a live sample of recent activity across tracked benchmark tickers (HUBS, CRM, NET, DDOG):
+Here is a live sample of recent activity across tracked benchmark tickers (SPOT, AAPL, META, GOOGL):
 
-**1. HUBSPOT INC (HUBS)** — Industry: Services-Prepackaged Software | Latest Filing: Form 144 (Filed: 2026-11-25)
+**1. Spotify Technology S.A. (SPOT)** — Industry: Radio Broadcasting Stations | Latest Filing: Form 4 (Filed: 2026-11-18)
 
-**2. Salesforce, Inc. (CRM)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-11-23)
+**2. Apple Inc. (AAPL)** — Industry: Electronic Computers | Latest Filing: Form 4 (Filed: 2026-11-30)
 
-**3. Cloudflare, Inc. (NET)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-11-24)
+**3. Meta Platforms, Inc. (META)** — Industry: Services-Computer Programming, Data Processing, Etc. | Latest Filing: Form 144 (Filed: 2026-11-30)
 
-**4. Datadog, Inc. (DDOG)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-11-24)
+**4. Alphabet Inc. (GOOGL)** — Industry: Services-Computer Programming, Data Processing, Etc. | Latest Filing: Form 144 (Filed: 2026-12-01)
 
 ---
 
@@ -30,7 +30,7 @@ Install the official Python client:
 pip install apify-client pandas
 ```
 
-Call the **[B2B Website Email, Phone, Social Links & Tech Stack API](https://apify.com/mehdad-datalabs/b2b-website-email-phone-social-links-tech-stack-scraper)** endpoint directly from Python:
+Call the **[B2B Podcast Host Email, Guest & Sponsorship Lead API](https://apify.com/mehdad-datalabs/b2b-podcast-host-email-guest-sponsorship-lead-scraper)** endpoint directly from Python:
 
 ```python
 from apify_client import ApifyClient
@@ -39,7 +39,7 @@ import pandas as pd
 client = ApifyClient("YOUR_APIFY_API_TOKEN")
 
 # Run the Actor and wait for results
-run = client.actor("mehdad-datalabs/b2b-website-email-phone-social-links-tech-stack-scraper").call()
+run = client.actor("mehdad-datalabs/b2b-podcast-host-email-guest-sponsorship-lead-scraper").call()
 
 # Load clean JSON records into a Pandas DataFrame
 items = client.dataset(run["defaultDatasetId"]).list_items().items
@@ -53,11 +53,11 @@ print(df.head())
 
 This Actor is natively compatible with Apify's **Model Context Protocol (MCP)** server (`@apify/actors-mcp-server`). You can also trigger it on a daily schedule inside **n8n, Make, Clay, or Zapier** to route real-time alerts into Slack, Telegram, HubSpot, or Google Sheets.
 
-**1. Live API Playground:** [B2B Website Email, Phone, Social Links & Tech Stack API](https://apify.com/mehdad-datalabs/b2b-website-email-phone-social-links-tech-stack-scraper)
+**1. Live API Playground:** [B2B Podcast Host Email, Guest & Sponsorship Lead API](https://apify.com/mehdad-datalabs/b2b-podcast-host-email-guest-sponsorship-lead-scraper)
 
-**2. Related API:** [Y Combinator (YC) Startup Directory & B2B Lead Scraper API](https://apify.com/mehdad-datalabs/y-combinator-yc-startup-directory-b2b-lead-scraper)
+**2. Related API:** [GitHub AI & DevTools Repo & Developer B2B Lead API](https://apify.com/mehdad-datalabs/github-ai-devtools-repo-developer-b2b-lead-scraper)
 
-**3. Related API:** [Tech Startup Launches (Show HN) & Hiring B2B Lead API](https://apify.com/mehdad-datalabs/tech-startup-launches-hackernews-b2b-lead-scraper)
+**3. Related API:** [AI & Biotech R&D Scientist, Lab & Author B2B Lead API](https://apify.com/mehdad-datalabs/ai-biotech-research-scientist-lab-b2b-lead-scraper)
 
 **4. Open-Source Python SDK & Full 41-API Directory on GitHub:** [https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite](https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite)
 
