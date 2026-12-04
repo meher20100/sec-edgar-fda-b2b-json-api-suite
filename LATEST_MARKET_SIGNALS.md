@@ -1,24 +1,24 @@
-# Automating Podcast Host Email Extraction from Apple Podcasts & RSS Feeds in Python & Claude MCP (Dec 02, 2026)
+# Automating AI & Biotech PhD R&D Scientist & Corporate Lab Lead Sourcing in Python & Claude MCP (Dec 04, 2026)
 
-**Read on Dev.to:** [https://dev.to/mehdadsharifi/automating-podcast-host-email-extraction-from-apple-podcasts-rss-feeds-in-python-claude-mcp-4old](https://dev.to/mehdadsharifi/automating-podcast-host-email-extraction-from-apple-podcasts-rss-feeds-in-python-claude-mcp-4old)
+**Read on Dev.to:** [https://dev.to/mehdadsharifi/automating-ai-biotech-phd-rd-scientist-corporate-lab-lead-sourcing-in-python-claude-mcp-dec-3ij6](https://dev.to/mehdadsharifi/automating-ai-biotech-phd-rd-scientist-corporate-lab-lead-sourcing-in-python-claude-mcp-dec-3ij6)
 
-Extracting and normalizing **Podcast Host Email Extraction from Apple Podcasts & RSS Feeds** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **extracting verified podcast host emails (itunes:email) and episode counts for PR guest booking and sponsorships**.
+Extracting and normalizing **AI & Biotech PhD R&D Scientist & Corporate Lab Lead Sourcing** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **sourcing lead scientists, university/corporate R&D labs, citation counts, and open-access PDFs**.
 
-Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[B2B Podcast Host Email, Guest & Sponsorship Lead API](https://apify.com/mehdad-datalabs/b2b-podcast-host-email-guest-sponsorship-lead-scraper)** by **Mehdad DataLabs**.
+Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[AI & Biotech R&D Scientist, Lab & Author B2B Lead API](https://apify.com/mehdad-datalabs/ai-biotech-research-scientist-lab-b2b-lead-scraper)** by **Mehdad DataLabs**.
 
 ---
 
-## Live Market & Regulatory Activity Snapshot (Dec 02, 2026)
+## Live Market & Regulatory Activity Snapshot (Dec 04, 2026)
 
-Here is a live sample of recent activity across tracked benchmark tickers (SPOT, AAPL, META, GOOGL):
+Here is a live sample of recent activity across tracked benchmark tickers (NVDA, LLY, ILMN, TMO):
 
-**1. Spotify Technology S.A. (SPOT)** — Industry: Radio Broadcasting Stations | Latest Filing: Form 4 (Filed: 2026-11-18)
+**1. NVIDIA CORP (NVDA)** — Industry: Semiconductors & Related Devices | Latest Filing: Form 4 (Filed: 2026-11-23)
 
-**2. Apple Inc. (AAPL)** — Industry: Electronic Computers | Latest Filing: Form 4 (Filed: 2026-11-30)
+**2. ELI LILLY & Co (LLY)** — Industry: Pharmaceutical Preparations | Latest Filing: Form 4 (Filed: 2026-12-02)
 
-**3. Meta Platforms, Inc. (META)** — Industry: Services-Computer Programming, Data Processing, Etc. | Latest Filing: Form 144 (Filed: 2026-11-30)
+**3. ILLUMINA, INC. (ILMN)** — Industry: Laboratory Analytical Instruments | Latest Filing: Form 4 (Filed: 2026-12-03)
 
-**4. Alphabet Inc. (GOOGL)** — Industry: Services-Computer Programming, Data Processing, Etc. | Latest Filing: Form 144 (Filed: 2026-12-01)
+**4. THERMO FISHER SCIENTIFIC INC. (TMO)** — Industry: Measuring & Controlling Devices, NEC | Latest Filing: Form 4 (Filed: 2026-12-03)
 
 ---
 
@@ -30,7 +30,7 @@ Install the official Python client:
 pip install apify-client pandas
 ```
 
-Call the **[B2B Podcast Host Email, Guest & Sponsorship Lead API](https://apify.com/mehdad-datalabs/b2b-podcast-host-email-guest-sponsorship-lead-scraper)** endpoint directly from Python:
+Call the **[AI & Biotech R&D Scientist, Lab & Author B2B Lead API](https://apify.com/mehdad-datalabs/ai-biotech-research-scientist-lab-b2b-lead-scraper)** endpoint directly from Python:
 
 ```python
 from apify_client import ApifyClient
@@ -39,7 +39,7 @@ import pandas as pd
 client = ApifyClient("YOUR_APIFY_API_TOKEN")
 
 # Run the Actor and wait for results
-run = client.actor("mehdad-datalabs/b2b-podcast-host-email-guest-sponsorship-lead-scraper").call()
+run = client.actor("mehdad-datalabs/ai-biotech-research-scientist-lab-b2b-lead-scraper").call()
 
 # Load clean JSON records into a Pandas DataFrame
 items = client.dataset(run["defaultDatasetId"]).list_items().items
@@ -53,11 +53,11 @@ print(df.head())
 
 This Actor is natively compatible with Apify's **Model Context Protocol (MCP)** server (`@apify/actors-mcp-server`). You can also trigger it on a daily schedule inside **n8n, Make, Clay, or Zapier** to route real-time alerts into Slack, Telegram, HubSpot, or Google Sheets.
 
-**1. Live API Playground:** [B2B Podcast Host Email, Guest & Sponsorship Lead API](https://apify.com/mehdad-datalabs/b2b-podcast-host-email-guest-sponsorship-lead-scraper)
+**1. Live API Playground:** [AI & Biotech R&D Scientist, Lab & Author B2B Lead API](https://apify.com/mehdad-datalabs/ai-biotech-research-scientist-lab-b2b-lead-scraper)
 
-**2. Related API:** [GitHub AI & DevTools Repo & Developer B2B Lead API](https://apify.com/mehdad-datalabs/github-ai-devtools-repo-developer-b2b-lead-scraper)
+**2. Related API:** [Polymarket Live Odds, Volume & Arbitrage Prediction API](https://apify.com/mehdad-datalabs/polymarket-live-odds-volume-arbitrage-prediction-api)
 
-**3. Related API:** [AI & Biotech R&D Scientist, Lab & Author B2B Lead API](https://apify.com/mehdad-datalabs/ai-biotech-research-scientist-lab-b2b-lead-scraper)
+**3. Related API:** [DeFi Protocol TVL, Crypto Liquidity & Web3 B2B Lead API](https://apify.com/mehdad-datalabs/defi-protocol-tvl-crypto-whale-web3-b2b-lead-scraper)
 
 **4. Open-Source Python SDK & Full 41-API Directory on GitHub:** [https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite](https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite)
 
