@@ -1,24 +1,24 @@
-# Automating AI & Biotech PhD R&D Scientist & Corporate Lab Lead Sourcing in Python & Claude MCP (Dec 04, 2026)
+# Automating Polymarket Live Prediction Market Odds, Volume & Arbitrage Spreads in Python & Claude MCP (Dec 05, 2026)
 
-**Read on Dev.to:** [https://dev.to/mehdadsharifi/automating-ai-biotech-phd-rd-scientist-corporate-lab-lead-sourcing-in-python-claude-mcp-dec-3ij6](https://dev.to/mehdadsharifi/automating-ai-biotech-phd-rd-scientist-corporate-lab-lead-sourcing-in-python-claude-mcp-dec-3ij6)
+**Read on Dev.to:** [https://dev.to/mehdadsharifi/automating-polymarket-live-prediction-market-odds-volume-arbitrage-spreads-in-python-claude-479l](https://dev.to/mehdadsharifi/automating-polymarket-live-prediction-market-odds-volume-arbitrage-spreads-in-python-claude-479l)
 
-Extracting and normalizing **AI & Biotech PhD R&D Scientist & Corporate Lab Lead Sourcing** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **sourcing lead scientists, university/corporate R&D labs, citation counts, and open-access PDFs**.
+Extracting and normalizing **Polymarket Live Prediction Market Odds, Volume & Arbitrage Spreads** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **extracting real-time Yes/No implied probabilities (%), 24h USD volume, liquidity, and arbitrage spread checks**.
 
-Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[AI & Biotech R&D Scientist, Lab & Author B2B Lead API](https://apify.com/mehdad-datalabs/ai-biotech-research-scientist-lab-b2b-lead-scraper)** by **Mehdad DataLabs**.
+Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[Polymarket Live Odds, Volume & Arbitrage Prediction API](https://apify.com/mehdad-datalabs/polymarket-live-odds-volume-arbitrage-prediction-api)** by **Mehdad DataLabs**.
 
 ---
 
-## Live Market & Regulatory Activity Snapshot (Dec 04, 2026)
+## Live Market & Regulatory Activity Snapshot (Dec 05, 2026)
 
-Here is a live sample of recent activity across tracked benchmark tickers (NVDA, LLY, ILMN, TMO):
+Here is a live sample of recent activity across tracked benchmark tickers (COIN, HOOD, MSTR, NVDA):
 
-**1. NVIDIA CORP (NVDA)** — Industry: Semiconductors & Related Devices | Latest Filing: Form 4 (Filed: 2026-11-23)
+**1. Coinbase Global, Inc. (COIN)** — Industry: Finance Services | Latest Filing: Form 8-K (Filed: 2026-11-30)
 
-**2. ELI LILLY & Co (LLY)** — Industry: Pharmaceutical Preparations | Latest Filing: Form 4 (Filed: 2026-12-02)
+**2. Robinhood Markets, Inc. (HOOD)** — Industry: Security Brokers, Dealers & Flotation Companies | Latest Filing: Form 144 (Filed: 2026-12-03)
 
-**3. ILLUMINA, INC. (ILMN)** — Industry: Laboratory Analytical Instruments | Latest Filing: Form 4 (Filed: 2026-12-03)
+**3. Strategy Inc (MSTR)** — Industry: Finance Services | Latest Filing: Form 8-K (Filed: 2026-11-30)
 
-**4. THERMO FISHER SCIENTIFIC INC. (TMO)** — Industry: Measuring & Controlling Devices, NEC | Latest Filing: Form 4 (Filed: 2026-12-03)
+**4. NVIDIA CORP (NVDA)** — Industry: Semiconductors & Related Devices | Latest Filing: Form 4 (Filed: 2026-12-04)
 
 ---
 
@@ -30,7 +30,7 @@ Install the official Python client:
 pip install apify-client pandas
 ```
 
-Call the **[AI & Biotech R&D Scientist, Lab & Author B2B Lead API](https://apify.com/mehdad-datalabs/ai-biotech-research-scientist-lab-b2b-lead-scraper)** endpoint directly from Python:
+Call the **[Polymarket Live Odds, Volume & Arbitrage Prediction API](https://apify.com/mehdad-datalabs/polymarket-live-odds-volume-arbitrage-prediction-api)** endpoint directly from Python:
 
 ```python
 from apify_client import ApifyClient
@@ -39,7 +39,7 @@ import pandas as pd
 client = ApifyClient("YOUR_APIFY_API_TOKEN")
 
 # Run the Actor and wait for results
-run = client.actor("mehdad-datalabs/ai-biotech-research-scientist-lab-b2b-lead-scraper").call()
+run = client.actor("mehdad-datalabs/polymarket-live-odds-volume-arbitrage-prediction-api").call()
 
 # Load clean JSON records into a Pandas DataFrame
 items = client.dataset(run["defaultDatasetId"]).list_items().items
@@ -53,11 +53,11 @@ print(df.head())
 
 This Actor is natively compatible with Apify's **Model Context Protocol (MCP)** server (`@apify/actors-mcp-server`). You can also trigger it on a daily schedule inside **n8n, Make, Clay, or Zapier** to route real-time alerts into Slack, Telegram, HubSpot, or Google Sheets.
 
-**1. Live API Playground:** [AI & Biotech R&D Scientist, Lab & Author B2B Lead API](https://apify.com/mehdad-datalabs/ai-biotech-research-scientist-lab-b2b-lead-scraper)
+**1. Live API Playground:** [Polymarket Live Odds, Volume & Arbitrage Prediction API](https://apify.com/mehdad-datalabs/polymarket-live-odds-volume-arbitrage-prediction-api)
 
-**2. Related API:** [Polymarket Live Odds, Volume & Arbitrage Prediction API](https://apify.com/mehdad-datalabs/polymarket-live-odds-volume-arbitrage-prediction-api)
+**2. Related API:** [DeFi Protocol TVL, Crypto Liquidity & Web3 B2B Lead API](https://apify.com/mehdad-datalabs/defi-protocol-tvl-crypto-whale-web3-b2b-lead-scraper)
 
-**3. Related API:** [DeFi Protocol TVL, Crypto Liquidity & Web3 B2B Lead API](https://apify.com/mehdad-datalabs/defi-protocol-tvl-crypto-whale-web3-b2b-lead-scraper)
+**3. Related API:** [Cursor Directory Scraper — Plugins, MCPs, Rules & AI Leads](https://apify.com/mehdad-datalabs/cursor-directory-plugins-mcp-rules-b2b-scraper)
 
 **4. Open-Source Python SDK & Full 41-API Directory on GitHub:** [https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite](https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite)
 
