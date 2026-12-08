@@ -1,24 +1,24 @@
-# Automating Polymarket Live Prediction Market Odds, Volume & Arbitrage Spreads in Python & Claude MCP (Dec 05, 2026)
+# Automating Cline & Roo Code VS Code MCP Marketplace Server Intelligence in Python & Claude MCP (Dec 08, 2026)
 
-**Read on Dev.to:** [https://dev.to/mehdadsharifi/automating-polymarket-live-prediction-market-odds-volume-arbitrage-spreads-in-python-claude-479l](https://dev.to/mehdadsharifi/automating-polymarket-live-prediction-market-odds-volume-arbitrage-spreads-in-python-claude-479l)
+**Read on Dev.to:** [https://dev.to/mehdadsharifi/automating-cline-roo-code-vs-code-mcp-marketplace-server-intelligence-in-python-claude-mcp-dec-574p](https://dev.to/mehdadsharifi/automating-cline-roo-code-vs-code-mcp-marketplace-server-intelligence-in-python-claude-mcp-dec-574p)
 
-Extracting and normalizing **Polymarket Live Prediction Market Odds, Volume & Arbitrage Spreads** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **extracting real-time Yes/No implied probabilities (%), 24h USD volume, liquidity, and arbitrage spread checks**.
+Extracting and normalizing **Cline & Roo Code VS Code MCP Marketplace Server Intelligence** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **extracting official VS Code Cline MCP servers, GitHub stars, download counts, and developer repos**.
 
-Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[Polymarket Live Odds, Volume & Arbitrage Prediction API](https://apify.com/mehdad-datalabs/polymarket-live-odds-volume-arbitrage-prediction-api)** by **Mehdad DataLabs**.
+Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[Cline & Roo Code MCP Marketplace Scraper & AI Leads API](https://apify.com/mehdad-datalabs/cline-mcp-marketplace-ai-plugins-scraper)** by **Mehdad DataLabs**.
 
 ---
 
-## Live Market & Regulatory Activity Snapshot (Dec 05, 2026)
+## Live Market & Regulatory Activity Snapshot (Dec 08, 2026)
 
-Here is a live sample of recent activity across tracked benchmark tickers (COIN, HOOD, MSTR, NVDA):
+Here is a live sample of recent activity across tracked benchmark tickers (MSFT, NVDA, AMZN, GOOGL):
 
-**1. Coinbase Global, Inc. (COIN)** — Industry: Finance Services | Latest Filing: Form 8-K (Filed: 2026-11-30)
+**1. MICROSOFT CORP (MSFT)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-01)
 
-**2. Robinhood Markets, Inc. (HOOD)** — Industry: Security Brokers, Dealers & Flotation Companies | Latest Filing: Form 144 (Filed: 2026-12-03)
+**2. NVIDIA CORP (NVDA)** — Industry: Semiconductors & Related Devices | Latest Filing: Form 144 (Filed: 2026-12-07)
 
-**3. Strategy Inc (MSTR)** — Industry: Finance Services | Latest Filing: Form 8-K (Filed: 2026-11-30)
+**3. AMAZON COM INC (AMZN)** — Industry: Retail-Catalog & Mail-Order Houses | Latest Filing: Form 8-K (Filed: 2026-12-04)
 
-**4. NVIDIA CORP (NVDA)** — Industry: Semiconductors & Related Devices | Latest Filing: Form 4 (Filed: 2026-12-04)
+**4. Alphabet Inc. (GOOGL)** — Industry: Services-Computer Programming, Data Processing, Etc. | Latest Filing: Form 4 (Filed: 2026-12-02)
 
 ---
 
@@ -30,7 +30,7 @@ Install the official Python client:
 pip install apify-client pandas
 ```
 
-Call the **[Polymarket Live Odds, Volume & Arbitrage Prediction API](https://apify.com/mehdad-datalabs/polymarket-live-odds-volume-arbitrage-prediction-api)** endpoint directly from Python:
+Call the **[Cline & Roo Code MCP Marketplace Scraper & AI Leads API](https://apify.com/mehdad-datalabs/cline-mcp-marketplace-ai-plugins-scraper)** endpoint directly from Python:
 
 ```python
 from apify_client import ApifyClient
@@ -39,7 +39,7 @@ import pandas as pd
 client = ApifyClient("YOUR_APIFY_API_TOKEN")
 
 # Run the Actor and wait for results
-run = client.actor("mehdad-datalabs/polymarket-live-odds-volume-arbitrage-prediction-api").call()
+run = client.actor("mehdad-datalabs/cline-mcp-marketplace-ai-plugins-scraper").call()
 
 # Load clean JSON records into a Pandas DataFrame
 items = client.dataset(run["defaultDatasetId"]).list_items().items
@@ -53,11 +53,11 @@ print(df.head())
 
 This Actor is natively compatible with Apify's **Model Context Protocol (MCP)** server (`@apify/actors-mcp-server`). You can also trigger it on a daily schedule inside **n8n, Make, Clay, or Zapier** to route real-time alerts into Slack, Telegram, HubSpot, or Google Sheets.
 
-**1. Live API Playground:** [Polymarket Live Odds, Volume & Arbitrage Prediction API](https://apify.com/mehdad-datalabs/polymarket-live-odds-volume-arbitrage-prediction-api)
+**1. Live API Playground:** [Cline & Roo Code MCP Marketplace Scraper & AI Leads API](https://apify.com/mehdad-datalabs/cline-mcp-marketplace-ai-plugins-scraper)
 
-**2. Related API:** [DeFi Protocol TVL, Crypto Liquidity & Web3 B2B Lead API](https://apify.com/mehdad-datalabs/defi-protocol-tvl-crypto-whale-web3-b2b-lead-scraper)
+**2. Related API:** [LobeHub MCP & AI Agent Plugins Directory Scraper API](https://apify.com/mehdad-datalabs/lobehub-mcp-ai-agent-plugins-scraper)
 
-**3. Related API:** [Cursor Directory Scraper — Plugins, MCPs, Rules & AI Leads](https://apify.com/mehdad-datalabs/cursor-directory-plugins-mcp-rules-b2b-scraper)
+**3. Related API:** [Dify AI Marketplace & Plugin Catalog Scraper API](https://apify.com/mehdad-datalabs/dify-ai-marketplace-plugins-catalog-scraper)
 
 **4. Open-Source Python SDK & Full 41-API Directory on GitHub:** [https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite](https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite)
 
