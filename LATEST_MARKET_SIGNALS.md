@@ -1,24 +1,22 @@
-# Automating Cline & Roo Code VS Code MCP Marketplace Server Intelligence in Python & Claude MCP (Dec 08, 2026)
+# Automating Dify AI Marketplace Plugins, LLM Tools & Install Metrics in Python & Claude MCP (Dec 10, 2026)
 
-**Read on Dev.to:** [https://dev.to/mehdadsharifi/automating-cline-roo-code-vs-code-mcp-marketplace-server-intelligence-in-python-claude-mcp-dec-574p](https://dev.to/mehdadsharifi/automating-cline-roo-code-vs-code-mcp-marketplace-server-intelligence-in-python-claude-mcp-dec-574p)
+Extracting and normalizing **Dify AI Marketplace Plugins, LLM Tools & Install Metrics** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **extracting Dify AI Marketplace plugins, author organizations, categories, and enterprise install counts**.
 
-Extracting and normalizing **Cline & Roo Code VS Code MCP Marketplace Server Intelligence** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **extracting official VS Code Cline MCP servers, GitHub stars, download counts, and developer repos**.
-
-Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[Cline & Roo Code MCP Marketplace Scraper & AI Leads API](https://apify.com/mehdad-datalabs/cline-mcp-marketplace-ai-plugins-scraper)** by **Mehdad DataLabs**.
+Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[Dify AI Marketplace & Plugin Catalog Scraper API](https://apify.com/mehdad-datalabs/dify-ai-marketplace-plugins-catalog-scraper)** by **Mehdad DataLabs**.
 
 ---
 
-## Live Market & Regulatory Activity Snapshot (Dec 08, 2026)
+## Live Market & Regulatory Activity Snapshot (Dec 10, 2026)
 
-Here is a live sample of recent activity across tracked benchmark tickers (MSFT, NVDA, AMZN, GOOGL):
+Here is a live sample of recent activity across tracked benchmark tickers (NVDA, SNOW, PLTR, MSFT):
 
-**1. MICROSOFT CORP (MSFT)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-01)
+**1. NVIDIA CORP (NVDA)** — Industry: Semiconductors & Related Devices | Latest Filing: Form 4 (Filed: 2026-12-09)
 
-**2. NVIDIA CORP (NVDA)** — Industry: Semiconductors & Related Devices | Latest Filing: Form 144 (Filed: 2026-12-07)
+**2. Snowflake Inc. (SNOW)** — Industry: Services-Prepackaged Software | Latest Filing: Form 144 (Filed: 2026-12-09)
 
-**3. AMAZON COM INC (AMZN)** — Industry: Retail-Catalog & Mail-Order Houses | Latest Filing: Form 8-K (Filed: 2026-12-04)
+**3. Palantir Technologies Inc. (PLTR)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-03)
 
-**4. Alphabet Inc. (GOOGL)** — Industry: Services-Computer Programming, Data Processing, Etc. | Latest Filing: Form 4 (Filed: 2026-12-02)
+**4. MICROSOFT CORP (MSFT)** — Industry: Services-Prepackaged Software | Latest Filing: Form 8-K (Filed: 2026-12-09)
 
 ---
 
@@ -30,7 +28,7 @@ Install the official Python client:
 pip install apify-client pandas
 ```
 
-Call the **[Cline & Roo Code MCP Marketplace Scraper & AI Leads API](https://apify.com/mehdad-datalabs/cline-mcp-marketplace-ai-plugins-scraper)** endpoint directly from Python:
+Call the **[Dify AI Marketplace & Plugin Catalog Scraper API](https://apify.com/mehdad-datalabs/dify-ai-marketplace-plugins-catalog-scraper)** endpoint directly from Python:
 
 ```python
 from apify_client import ApifyClient
@@ -39,7 +37,7 @@ import pandas as pd
 client = ApifyClient("YOUR_APIFY_API_TOKEN")
 
 # Run the Actor and wait for results
-run = client.actor("mehdad-datalabs/cline-mcp-marketplace-ai-plugins-scraper").call()
+run = client.actor("mehdad-datalabs/dify-ai-marketplace-plugins-catalog-scraper").call()
 
 # Load clean JSON records into a Pandas DataFrame
 items = client.dataset(run["defaultDatasetId"]).list_items().items
@@ -53,11 +51,11 @@ print(df.head())
 
 This Actor is natively compatible with Apify's **Model Context Protocol (MCP)** server (`@apify/actors-mcp-server`). You can also trigger it on a daily schedule inside **n8n, Make, Clay, or Zapier** to route real-time alerts into Slack, Telegram, HubSpot, or Google Sheets.
 
-**1. Live API Playground:** [Cline & Roo Code MCP Marketplace Scraper & AI Leads API](https://apify.com/mehdad-datalabs/cline-mcp-marketplace-ai-plugins-scraper)
+**1. Live API Playground:** [Dify AI Marketplace & Plugin Catalog Scraper API](https://apify.com/mehdad-datalabs/dify-ai-marketplace-plugins-catalog-scraper)
 
-**2. Related API:** [LobeHub MCP & AI Agent Plugins Directory Scraper API](https://apify.com/mehdad-datalabs/lobehub-mcp-ai-agent-plugins-scraper)
+**2. Related API:** [Activepieces Automation Pieces & Integrations Scraper API](https://apify.com/mehdad-datalabs/activepieces-automation-pieces-actions-scraper)
 
-**3. Related API:** [Dify AI Marketplace & Plugin Catalog Scraper API](https://apify.com/mehdad-datalabs/dify-ai-marketplace-plugins-catalog-scraper)
+**3. Related API:** [Composio AI Agent Toolkits & Integrations Scraper API](https://apify.com/mehdad-datalabs/composio-ai-agent-toolkits-actions-scraper)
 
 **4. Open-Source Python SDK & Full 41-API Directory on GitHub:** [https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite](https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite)
 
