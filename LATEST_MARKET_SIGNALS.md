@@ -1,22 +1,22 @@
-# Automating Dify AI Marketplace Plugins, LLM Tools & Install Metrics in Python & Claude MCP (Dec 10, 2026)
+# Automating Composio AI Agent Toolkits, OAuth2 Auth Modes & Action Schemas in Python & Claude MCP (Dec 12, 2026)
 
-Extracting and normalizing **Dify AI Marketplace Plugins, LLM Tools & Install Metrics** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **extracting Dify AI Marketplace plugins, author organizations, categories, and enterprise install counts**.
+Extracting and normalizing **Composio AI Agent Toolkits, OAuth2 Auth Modes & Action Schemas** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **extracting Composio AI agent toolkits, OAuth2/API Key auth modes, and documentation URLs**.
 
-Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[Dify AI Marketplace & Plugin Catalog Scraper API](https://apify.com/mehdad-datalabs/dify-ai-marketplace-plugins-catalog-scraper)** by **Mehdad DataLabs**.
+Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[Composio AI Agent Toolkits & Integrations Scraper API](https://apify.com/mehdad-datalabs/composio-ai-agent-toolkits-actions-scraper)** by **Mehdad DataLabs**.
 
 ---
 
-## Live Market & Regulatory Activity Snapshot (Dec 10, 2026)
+## Live Market & Regulatory Activity Snapshot (Dec 12, 2026)
 
-Here is a live sample of recent activity across tracked benchmark tickers (NVDA, SNOW, PLTR, MSFT):
+Here is a live sample of recent activity across tracked benchmark tickers (CRM, HUBS, TEAM, GTLB):
 
-**1. NVIDIA CORP (NVDA)** — Industry: Semiconductors & Related Devices | Latest Filing: Form 4 (Filed: 2026-12-09)
+**1. Salesforce, Inc. (CRM)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-09)
 
-**2. Snowflake Inc. (SNOW)** — Industry: Services-Prepackaged Software | Latest Filing: Form 144 (Filed: 2026-12-09)
+**2. HUBSPOT INC (HUBS)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-02)
 
-**3. Palantir Technologies Inc. (PLTR)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-03)
+**3. Atlassian Corp (TEAM)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-11)
 
-**4. MICROSOFT CORP (MSFT)** — Industry: Services-Prepackaged Software | Latest Filing: Form 8-K (Filed: 2026-12-09)
+**4. Gitlab Inc. (GTLB)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-07)
 
 ---
 
@@ -28,7 +28,7 @@ Install the official Python client:
 pip install apify-client pandas
 ```
 
-Call the **[Dify AI Marketplace & Plugin Catalog Scraper API](https://apify.com/mehdad-datalabs/dify-ai-marketplace-plugins-catalog-scraper)** endpoint directly from Python:
+Call the **[Composio AI Agent Toolkits & Integrations Scraper API](https://apify.com/mehdad-datalabs/composio-ai-agent-toolkits-actions-scraper)** endpoint directly from Python:
 
 ```python
 from apify_client import ApifyClient
@@ -37,7 +37,7 @@ import pandas as pd
 client = ApifyClient("YOUR_APIFY_API_TOKEN")
 
 # Run the Actor and wait for results
-run = client.actor("mehdad-datalabs/dify-ai-marketplace-plugins-catalog-scraper").call()
+run = client.actor("mehdad-datalabs/composio-ai-agent-toolkits-actions-scraper").call()
 
 # Load clean JSON records into a Pandas DataFrame
 items = client.dataset(run["defaultDatasetId"]).list_items().items
@@ -51,11 +51,11 @@ print(df.head())
 
 This Actor is natively compatible with Apify's **Model Context Protocol (MCP)** server (`@apify/actors-mcp-server`). You can also trigger it on a daily schedule inside **n8n, Make, Clay, or Zapier** to route real-time alerts into Slack, Telegram, HubSpot, or Google Sheets.
 
-**1. Live API Playground:** [Dify AI Marketplace & Plugin Catalog Scraper API](https://apify.com/mehdad-datalabs/dify-ai-marketplace-plugins-catalog-scraper)
+**1. Live API Playground:** [Composio AI Agent Toolkits & Integrations Scraper API](https://apify.com/mehdad-datalabs/composio-ai-agent-toolkits-actions-scraper)
 
-**2. Related API:** [Activepieces Automation Pieces & Integrations Scraper API](https://apify.com/mehdad-datalabs/activepieces-automation-pieces-actions-scraper)
+**2. Related API:** [Dune Analytics Trending Dashboards & Web3 Queries API](https://apify.com/mehdad-datalabs/dune-analytics-web3-dashboards-queries-scraper)
 
-**3. Related API:** [Composio AI Agent Toolkits & Integrations Scraper API](https://apify.com/mehdad-datalabs/composio-ai-agent-toolkits-actions-scraper)
+**3. Related API:** [Make.com Automation Templates & App Integrations API](https://apify.com/mehdad-datalabs/make-com-automation-templates-integrations-scraper)
 
 **4. Open-Source Python SDK & Full 41-API Directory on GitHub:** [https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite](https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite)
 
