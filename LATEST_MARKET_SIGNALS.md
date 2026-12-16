@@ -1,22 +1,22 @@
-# Automating Make.com (Integromat) Automation Templates & SaaS Integrations in Python & Claude MCP (Dec 14, 2026)
+# Automating Langflow & FlowiseAI Visual RAG & Multi-Agent JSON Templates in Python & Claude MCP (Dec 16, 2026)
 
-Extracting and normalizing **Make.com (Integromat) Automation Templates & SaaS Integrations** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **extracting Make.com automation scenario templates, app slugs, and direct template URLs**.
+Extracting and normalizing **Langflow & FlowiseAI Visual RAG & Multi-Agent JSON Templates** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **extracting Langflow and FlowiseAI visual RAG/agent workflow blueprints and raw JSON download URLs**.
 
-Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[Make.com Automation Templates & App Integrations API](https://apify.com/mehdad-datalabs/make-com-automation-templates-integrations-scraper)** by **Mehdad DataLabs**.
+Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[Langflow & Flowise AI Agent Workflow Templates API](https://apify.com/mehdad-datalabs/langflow-flowise-ai-agent-templates-scraper)** by **Mehdad DataLabs**.
 
 ---
 
-## Live Market & Regulatory Activity Snapshot (Dec 14, 2026)
+## Live Market & Regulatory Activity Snapshot (Dec 16, 2026)
 
-Here is a live sample of recent activity across tracked benchmark tickers (SHOP, HUBS, CRM, INTU):
+Here is a live sample of recent activity across tracked benchmark tickers (NVDA, PLTR, SNOW, DDOG):
 
-**1. SHOPIFY INC. (SHOP)** — Industry: Services-Prepackaged Software | Latest Filing: Form 144 (Filed: 2026-12-11)
+**1. NVIDIA CORP (NVDA)** — Industry: Semiconductors & Related Devices | Latest Filing: Form 144 (Filed: 2026-12-14)
 
-**2. HUBSPOT INC (HUBS)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-02)
+**2. Palantir Technologies Inc. (PLTR)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-03)
 
-**3. Salesforce, Inc. (CRM)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-09)
+**3. Snowflake Inc. (SNOW)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-14)
 
-**4. INTUIT INC. (INTU)** — Industry: Services-Prepackaged Software | Latest Filing: Form DEF 14A (Filed: 2026-11-25)
+**4. Datadog, Inc. (DDOG)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-15)
 
 ---
 
@@ -28,7 +28,7 @@ Install the official Python client:
 pip install apify-client pandas
 ```
 
-Call the **[Make.com Automation Templates & App Integrations API](https://apify.com/mehdad-datalabs/make-com-automation-templates-integrations-scraper)** endpoint directly from Python:
+Call the **[Langflow & Flowise AI Agent Workflow Templates API](https://apify.com/mehdad-datalabs/langflow-flowise-ai-agent-templates-scraper)** endpoint directly from Python:
 
 ```python
 from apify_client import ApifyClient
@@ -37,7 +37,7 @@ import pandas as pd
 client = ApifyClient("YOUR_APIFY_API_TOKEN")
 
 # Run the Actor and wait for results
-run = client.actor("mehdad-datalabs/make-com-automation-templates-integrations-scraper").call()
+run = client.actor("mehdad-datalabs/langflow-flowise-ai-agent-templates-scraper").call()
 
 # Load clean JSON records into a Pandas DataFrame
 items = client.dataset(run["defaultDatasetId"]).list_items().items
@@ -51,11 +51,11 @@ print(df.head())
 
 This Actor is natively compatible with Apify's **Model Context Protocol (MCP)** server (`@apify/actors-mcp-server`). You can also trigger it on a daily schedule inside **n8n, Make, Clay, or Zapier** to route real-time alerts into Slack, Telegram, HubSpot, or Google Sheets.
 
-**1. Live API Playground:** [Make.com Automation Templates & App Integrations API](https://apify.com/mehdad-datalabs/make-com-automation-templates-integrations-scraper)
+**1. Live API Playground:** [Langflow & Flowise AI Agent Workflow Templates API](https://apify.com/mehdad-datalabs/langflow-flowise-ai-agent-templates-scraper)
 
-**2. Related API:** [Vercel Templates & Next.js AI Starter Ecosystem API](https://apify.com/mehdad-datalabs/vercel-templates-nextjs-starter-ecosystem-scraper)
+**2. Related API:** [Supabase Ecosystem Partners & Tech Integrations B2B API](https://apify.com/mehdad-datalabs/supabase-ecosystem-partners-integrations-b2b-scraper)
 
-**3. Related API:** [Langflow & Flowise AI Agent Workflow Templates API](https://apify.com/mehdad-datalabs/langflow-flowise-ai-agent-templates-scraper)
+**3. Related API:** [SEC Form 4 Insider Trading Scraper & XML Parser API](https://apify.com/mehdad-datalabs/sec-form-4-insider-trading-scraper-xml-parser-api)
 
 **4. Open-Source Python SDK & Full 41-API Directory on GitHub:** [https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite](https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite)
 
