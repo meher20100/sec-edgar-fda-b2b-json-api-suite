@@ -1,22 +1,22 @@
-# Automating Supabase Ecosystem Tech Partners & Agency B2B Lead Discovery in Python & Claude MCP (Dec 17, 2026)
+# Automating Institutional Hedge Fund & Whale Portfolio Filings (SEC Form 13F-HR) in Python & Claude MCP (Dec 19, 2026)
 
-Extracting and normalizing **Supabase Ecosystem Tech Partners & Agency B2B Lead Discovery** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **extracting verified Supabase technology partners, integration categories, and agency expert leads**.
+Extracting and normalizing **Institutional Hedge Fund & Whale Portfolio Filings (SEC Form 13F-HR)** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **extracting quarterly institutional holdings, CUSIPs, portfolio weights (%), and Put/Call option positions**.
 
-Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[Supabase Ecosystem Partners & Tech Integrations B2B API](https://apify.com/mehdad-datalabs/supabase-ecosystem-partners-integrations-b2b-scraper)** by **Mehdad DataLabs**.
+Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[SEC Form 13F Institutional Holdings & Hedge Fund Whale Scraper](https://apify.com/mehdad-datalabs/sec-13f-institutional-holdings-hedge-fund-whale-scraper)** by **Mehdad DataLabs**.
 
 ---
 
-## Live Market & Regulatory Activity Snapshot (Dec 17, 2026)
+## Live Market & Regulatory Activity Snapshot (Dec 19, 2026)
 
-Here is a live sample of recent activity across tracked benchmark tickers (MDB, NET, SNOW, DDOG):
+Here is a live sample of recent activity across tracked benchmark tickers (BRK-A, BLK, NVDA, MSFT):
 
-**1. MongoDB, Inc. (MDB)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-03)
+**1. BERKSHIRE HATHAWAY INC (BRK-A)** — Industry: Fire, Marine & Casualty Insurance | Latest Filing: Form 4 (Filed: 2026-12-18)
 
-**2. Cloudflare, Inc. (NET)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-16)
+**2. BlackRock, Inc. (BLK)** — Industry: Security Brokers, Dealers & Flotation Companies | Latest Filing: Form 4 (Filed: 2026-11-25)
 
-**3. Snowflake Inc. (SNOW)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-16)
+**3. NVIDIA CORP (NVDA)** — Industry: Semiconductors & Related Devices | Latest Filing: Form 4 (Filed: 2026-12-16)
 
-**4. Datadog, Inc. (DDOG)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-16)
+**4. MICROSOFT CORP (MSFT)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-15)
 
 ---
 
@@ -28,7 +28,7 @@ Install the official Python client:
 pip install apify-client pandas
 ```
 
-Call the **[Supabase Ecosystem Partners & Tech Integrations B2B API](https://apify.com/mehdad-datalabs/supabase-ecosystem-partners-integrations-b2b-scraper)** endpoint directly from Python:
+Call the **[SEC Form 13F Institutional Holdings & Hedge Fund Whale Scraper](https://apify.com/mehdad-datalabs/sec-13f-institutional-holdings-hedge-fund-whale-scraper)** endpoint directly from Python:
 
 ```python
 from apify_client import ApifyClient
@@ -37,7 +37,7 @@ import pandas as pd
 client = ApifyClient("YOUR_APIFY_API_TOKEN")
 
 # Run the Actor and wait for results
-run = client.actor("mehdad-datalabs/supabase-ecosystem-partners-integrations-b2b-scraper").call()
+run = client.actor("mehdad-datalabs/sec-13f-institutional-holdings-hedge-fund-whale-scraper").call()
 
 # Load clean JSON records into a Pandas DataFrame
 items = client.dataset(run["defaultDatasetId"]).list_items().items
@@ -51,11 +51,11 @@ print(df.head())
 
 This Actor is natively compatible with Apify's **Model Context Protocol (MCP)** server (`@apify/actors-mcp-server`). You can also trigger it on a daily schedule inside **n8n, Make, Clay, or Zapier** to route real-time alerts into Slack, Telegram, HubSpot, or Google Sheets.
 
-**1. Live API Playground:** [Supabase Ecosystem Partners & Tech Integrations B2B API](https://apify.com/mehdad-datalabs/supabase-ecosystem-partners-integrations-b2b-scraper)
+**1. Live API Playground:** [SEC Form 13F Institutional Holdings & Hedge Fund Whale Scraper](https://apify.com/mehdad-datalabs/sec-13f-institutional-holdings-hedge-fund-whale-scraper)
 
-**2. Related API:** [SEC Form 4 Insider Trading Scraper & XML Parser API](https://apify.com/mehdad-datalabs/sec-form-4-insider-trading-scraper-xml-parser-api)
+**2. Related API:** [SEC Form 8-K Corporate Events, M&A & Executive Change Scraper](https://apify.com/mehdad-datalabs/sec-8k-corporate-events-ma-executive-change-scraper)
 
-**3. Related API:** [SEC Form 13F Institutional Holdings & Hedge Fund Whale Scraper](https://apify.com/mehdad-datalabs/sec-13f-institutional-holdings-hedge-fund-whale-scraper)
+**3. Related API:** [SEC 10-K & 10-Q XBRL Financial Statements & Earnings API](https://apify.com/mehdad-datalabs/sec-10k-10q-xbrl-financial-statements-earnings-api)
 
 **4. Open-Source Python SDK & Full 41-API Directory on GitHub:** [https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite](https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite)
 
