@@ -1,0 +1,1022 @@
+{
+  "name": "AI Show HN Startup Intelligence, B2B Enrichment & Automated Outreach (Apify, OpenAI, Gmail, Sheets, Slack & Telegram)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "# 🚀 AI Show HN Startup Intelligence & Automated Outreach\n\n## Who is this for?\nB2B SaaS founders, VC scouts, agencies, and devtool teams who want to reach newly launched **Show HN** startups the same day they go live.\n\n## How it works\n1. **Discover & Deduplicate:** Scrapes trending Show HN launches via Apify (with Slack error alerting) and filters out startups already in your Google Sheets CRM.\n2. **Enrich & Score:** Extracts live emails, LinkedIn links, and tech stacks, then scores each launch (`0–100`) and tiers it (`hot`, `warm`, `needs_review`).\n3. **AI Outreach & HTML Digest:** Uses OpenAI (JSON mode) to draft personalized **Gmail Drafts**, notifies **Slack/Telegram**, and emails an **HTML Executive Digest**.\n\n## Setup Checklist\n1. Get a free Apify token ($5/mo credit) from [Mehdad DataLabs](https://apify.com/mehdad-datalabs):\n   - [Show HN Startup Launches Scraper](https://apify.com/mehdad-datalabs/tech-startup-launches-hackernews-b2b-lead-scraper)\n   - [B2B Website Email & Tech Stack Enricher](https://apify.com/mehdad-datalabs/b2b-website-email-phone-social-links-tech-stack-scraper)\n2. Create a Google Sheet with tabs: `QualifiedLeads`, `WarmLeads`, and `NeedsReview`.\n3. Open **Set Pipeline Config** and replace all `YOUR_...` placeholders.\n4. Connect **Google Sheets**, **OpenAI**, **Gmail**, **Slack**, and **Telegram** credentials.",
+        "height": 1000,
+        "width": 520,
+        "color": 5
+      },
+      "id": "01711b2c-4049-4f63-b3c5-d38b729ca1ab",
+      "name": "Sticky Note - Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -500,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Trigger & Central Config\n- **Daily Show HN Trigger:** Runs automatically every 24 hours.\n- **Manual Test Trigger:** Run on demand while testing.\n- **Set Pipeline Config:** Single place for `apifyToken`, `spreadsheetId`, `searchQueries`, `minUpvotes`, `hotLeadThreshold` (`75`), `yourOffer`, and alert channels.",
+        "height": 1000,
+        "width": 560,
+        "color": 7
+      },
+      "id": "91266216-2f7e-47b7-bda3-2b3b825f4d21",
+      "name": "Sticky Note - Stage 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        60,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Discovery, Error Alerting & CRM Dedupe\n- **Fetch Show HN Launches (Apify):** Pulls trending launches via `tech-startup-launches-hackernews-b2b-lead-scraper` (routes failures to Slack).\n- **Read Seen Startups (Sheets):** Loads existing websites from `QualifiedLeads` in parallel.\n- **Wait & Merge + Deduplicate:** Filters out duplicates and non-external URLs, then sorts by upvotes.",
+        "height": 1000,
+        "width": 1020,
+        "color": 7
+      },
+      "id": "e6265c73-9834-4bd6-92a2-f371ce615b18",
+      "name": "Sticky Note - Stage 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        660,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Website Enrichment & ICP Tiering\n- **Limit Enrichment Batch:** Caps each run to 15 startups.\n- **Enrich Founder Email & Tech Stack:** Calls `b2b-website-email-phone-social-links-tech-stack-scraper`.\n- **Score ICP Fit & Assign Tier:** Scores 0–100 (`+40` email, `+20` LinkedIn, `+20` tech stack, `+20` upvotes >= 50).\n- **Route by Lead Tier:** Splits into Hot (`75+`), Warm (`40–74`), and No-Email paths.",
+        "height": 1000,
+        "width": 920,
+        "color": 7
+      },
+      "id": "0d3dd050-bc57-401a-b836-108cb208ca99",
+      "name": "Sticky Note - Stage 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1720,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4. AI Email Drafting & 3-Tier Delivery\n- **Tier 1 — Hot Launch (75+):** OpenAI JSON mode writes `subjectLine` + `emailBody` → creates a **Gmail Draft**, logs to `QualifiedLeads`, and alerts **Slack**.\n- **Tier 2 — Warm Launch (40–74):** Saves to `WarmLeads` and alerts **Telegram**.\n- **Tier 3 — No Email:** Saves to `NeedsReview` for manual founder outreach.",
+        "height": 1000,
+        "width": 1180,
+        "color": 7
+      },
+      "id": "a4f267e7-43b0-4414-951b-e3a5d34273a4",
+      "name": "Sticky Note - Stage 4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2680,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 5. Executive HTML Daily Digest\n- **Aggregate Daily Summary:** Collects all Hot Launches processed in this run.\n- **Build HTML Executive Digest:** Renders a clean HTML table with score, traction, email, tech stack, and website.\n- **Send Daily HTML Digest (Gmail):** Sends one executive briefing email.",
+        "height": 1000,
+        "width": 780,
+        "color": 7
+      },
+      "id": "21a06090-24b9-43dc-8e5a-a85ebe32602f",
+      "name": "Sticky Note - Stage 5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3900,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "e01b37df-6e53-4570-a52d-2bde9e9388aa",
+      "name": "Daily Show HN Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        140,
+        380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "585b5bb5-17ee-4203-a1d9-f1f0feaf58fe",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        140,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f5a50d71-6d29-4a28-a63c-9f69baa83ce3",
+              "name": "apifyToken",
+              "value": "YOUR_APIFY_API_TOKEN",
+              "type": "string"
+            },
+            {
+              "id": "9d4d0035-fe0e-4f20-b154-1b2795397b9d",
+              "name": "spreadsheetId",
+              "value": "YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "dcf29c1e-b553-436b-8299-d39a409126d1",
+              "name": "executiveEmail",
+              "value": "YOUR_DIGEST_EMAIL",
+              "type": "string"
+            },
+            {
+              "id": "35e5cf42-7981-4077-8ab0-3b172bd897ed",
+              "name": "slackChannelId",
+              "value": "YOUR_SLACK_CHANNEL_ID",
+              "type": "string"
+            },
+            {
+              "id": "666ad0a2-287d-4113-a3c2-7503e1000b28",
+              "name": "telegramChatId",
+              "value": "YOUR_TELEGRAM_CHAT_ID",
+              "type": "string"
+            },
+            {
+              "id": "006e5bc4-38d5-4f79-bca9-e241de8c477f",
+              "name": "searchQueries",
+              "value": "Show HN AI, Show HN SaaS, Show HN DevTools",
+              "type": "string"
+            },
+            {
+              "id": "3a997868-69fe-4590-bc80-69099c3344e5",
+              "name": "minUpvotes",
+              "value": 10,
+              "type": "number"
+            },
+            {
+              "id": "b43e9521-1801-4c21-93c1-855e1a6ac600",
+              "name": "maxResults",
+              "value": 25,
+              "type": "number"
+            },
+            {
+              "id": "cb6196ba-cc4b-4ce3-ad80-a0f6de38cfa6",
+              "name": "hotLeadThreshold",
+              "value": 75,
+              "type": "number"
+            },
+            {
+              "id": "87584a34-18ef-4a9d-9d8f-e379ccff44ae",
+              "name": "yourOffer",
+              "value": "We help early-stage SaaS founders automate lead gen, monitoring, and structured API pipelines.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e14de69a-8d03-45b2-8e49-7a63e7ed4dee",
+      "name": "Set Pipeline Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        400,
+        470
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/mehdad-datalabs~tech-startup-launches-hackernews-b2b-lead-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $json.apifyToken }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ searchQueries: $json.searchQueries.split(\",\").map(s => s.trim()).filter(Boolean), minUpvotes: $json.minUpvotes, maxResults: $json.maxResults }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "23b3436e-8e7f-404a-85f1-6dd960d249ba",
+      "name": "Fetch Show HN Launches (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        740,
+        360
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Set Pipeline Config').first().json.slackChannelId }}",
+          "mode": "id"
+        },
+        "text": "={{ `⚠️ *Show HN Pipeline Error:* ${$json.error?.message || $json.message || 'Apify HTTP call failed. Check token or quota.'}` }}",
+        "otherOptions": {}
+      },
+      "id": "29465b4e-49ca-4c41-bccb-8f8b739c7eb2",
+      "name": "Send Scrape Error Alert (Slack)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        980,
+        780
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "YOUR_SLACK_CREDENTIAL_ID",
+          "name": "Slack API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "QualifiedLeads",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "14e5f8fc-8b37-4ebe-a04d-34670221debe",
+      "name": "Read Seen Startups (Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        740,
+        580
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 2
+      },
+      "id": "2340076a-16b6-4f02-a80b-0cc0e4052d69",
+      "name": "Wait & Merge Launches + CRM",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1020,
+        470
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Set Pipeline Config').first().json;\nconst launches = $('Fetch Show HN Launches (Apify)').all().map(i => i.json);\nconst seenRows = $('Read Seen Startups (Sheets)').all().map(i => i.json);\nconst seen = new Set(seenRows.map(r => String(r.website || '').toLowerCase().trim()).filter(Boolean));\n\nconst fresh = [];\nfor (const s of launches) {\n  const site = String(s.url || s.website || s.productUrl || '').trim();\n  if (!site.startsWith('http') || site.includes('news.ycombinator.com')) continue;\n  const norm = site.toLowerCase();\n  if (seen.has(norm)) continue;\n  const upvotes = Number(s.points || s.upvotes || 0);\n  if (upvotes < Number(cfg.minUpvotes || 0)) continue;\n  seen.add(norm);\n  fresh.push({\n    json: {\n      title: String(s.title || s.startupName || 'Show HN Startup'),\n      author: String(s.author || s.founder || 'founder'),\n      upvotes,\n      comments: Number(s.comments || s.numComments || 0),\n      website: site,\n      hnUrl: String(s.hnUrl || s.discussionUrl || ''),\n      launchDate: String(s.createdAt || s.launchDate || new Date().toISOString().split('T')[0])\n    }\n  });\n}\nfresh.sort((a, b) => b.json.upvotes - a.json.upvotes);\nreturn fresh;"
+      },
+      "id": "dd296f04-60f7-4842-be66-45fd8e017447",
+      "name": "Deduplicate & Filter Live URLs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1260,
+        470
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "189b0745-1df4-418d-8b91-583c04e9e8f0",
+              "leftValue": "={{ $json.website }}",
+              "rightValue": "http",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "3ee0d39e-0f4b-4599-b2b9-90c4a1791b68",
+      "name": "Has New Launches?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1490,
+        470
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "2bb53abc-6444-4d2c-9696-2a4f1b72cf1a",
+      "name": "No New Launches Today",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1800,
+        740
+      ]
+    },
+    {
+      "parameters": {
+        "maxItems": 15
+      },
+      "id": "90f63535-5ee8-4ea7-a7b3-73b537670f23",
+      "name": "Limit Enrichment Batch",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        1800,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/mehdad-datalabs~b2b-website-email-phone-social-links-tech-stack-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $('Set Pipeline Config').first().json.apifyToken }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ websites: [$json.website] }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "da7d4ecd-4cc6-45db-b501-b2ddb4c12812",
+      "name": "Enrich Founder Email & Tech Stack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2020,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Set Pipeline Config').first().json;\nconst launches = $('Limit Enrichment Batch').all();\nconst enriched = $input.all();\nconst hotMin = Number(cfg.hotLeadThreshold || 75);\n\nreturn enriched.map((item, idx) => {\n  const d = item.json;\n  const l = launches[idx]?.json || {};\n  const emails = Array.isArray(d.emails) ? d.emails : (d.email ? [d.email] : []);\n  const tech = Array.isArray(d.techStack) ? d.techStack : [];\n  const linkedin = d.linkedin || d.socialLinks?.linkedin || '';\n  const upvotes = Number(l.upvotes || 0);\n  const icpScore = (emails.length > 0 ? 40 : 0) + (linkedin ? 20 : 0) + (tech.length > 0 ? 20 : 0) + (upvotes >= 50 ? 20 : (upvotes >= 20 ? 10 : 0));\n  const tier = emails.length === 0 ? 'needs_review' : (icpScore >= hotMin ? 'hot' : 'warm');\n  return {\n    json: {\n      spreadsheetId: cfg.spreadsheetId,\n      executiveEmail: cfg.executiveEmail,\n      slackChannelId: cfg.slackChannelId,\n      telegramChatId: cfg.telegramChatId,\n      yourOffer: cfg.yourOffer,\n      startupTitle: l.title || d.title || 'Show HN Startup',\n      founderHandle: l.author || 'founder',\n      upvotes,\n      comments: l.comments || 0,\n      website: d.url || d.website || l.website || '',\n      hnUrl: l.hnUrl || '',\n      primaryEmail: emails[0] || '',\n      allEmails: emails.join(', '),\n      linkedin,\n      techStack: tech.join(', '),\n      icpScore,\n      tier\n    }\n  };\n});"
+      },
+      "id": "e2ab580a-9fc9-47d2-843e-386380332e28",
+      "name": "Score ICP Fit & Assign Tier",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2240,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.tier }}",
+                    "rightValue": "hot",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tier 1: Hot Launch (75+)"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.tier }}",
+                    "rightValue": "warm",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tier 2: Warm Launch (40-74)"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.tier }}",
+                    "rightValue": "needs_review",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tier 3: No Email"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9c4a66d8-33d1-4760-b808-ea386dc35286",
+      "name": "Route by Lead Tier",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2460,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ `Return valid JSON only with keys subjectLine, tractionAngle (1 sentence), and emailBody (3 friendly concise sentences congratulating the founder on their Show HN launch).\\nStartup: ${$json.startupTitle}\\nFounder HN handle: ${$json.founderHandle}\\nUpvotes: ${$json.upvotes} (${$json.comments} comments)\\nTech stack: ${$json.techStack || 'modern web stack'}\\nOur offer: ${$json.yourOffer}` }}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {
+          "temperature": 0.35
+        }
+      },
+      "id": "90a81f63-75b1-4b0c-80fe-549f3ccb7fd1",
+      "name": "Generate AI Outreach (OpenAI JSON)",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        2760,
+        340
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_OPENAI_CREDENTIAL_ID",
+          "name": "OpenAI API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const hotLeads = $('Route by Lead Tier').all(0);\nconst drafts = $input.all();\nreturn hotLeads.map((l, idx) => {\n  const d = l.json;\n  const raw = drafts[idx]?.json?.message?.content || drafts[idx]?.json?.text || '{}';\n  let p = {};\n  try { p = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch (e) { p = {}; }\n  const subjectLine = p.subjectLine || `Congrats on launching ${d.startupTitle} on HN!`;\n  const tractionAngle = p.tractionAngle || `${d.upvotes} upvotes and ${d.comments} comments on Hacker News.`;\n  const emailBody = p.emailBody || String(raw);\n  const slackMsg = `🔥 *HOT SHOW HN LAUNCH (Score: ${d.icpScore}/100)*\\n*Startup:* ${d.startupTitle} (${d.upvotes} pts)\\n*Email:* ${d.primaryEmail}\\n*Tech:* ${d.techStack || 'N/A'}\\n*Draft Subject:* ${subjectLine}\\n*Website:* ${d.website}`;\n  return { json: { ...d, subjectLine, tractionAngle, emailBody, slackMsg } };\n});"
+      },
+      "id": "f98b45a2-2851-4cfe-9d3a-24c6e2c68cac",
+      "name": "Parse AI Email & Build Alerts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3020,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "operation": "create",
+        "subject": "={{ $json.subjectLine }}",
+        "message": "={{ $json.emailBody }}",
+        "options": {
+          "sendTo": "={{ $json.primaryEmail }}"
+        }
+      },
+      "id": "48d60da2-bc17-4e6a-84f2-8555495540da",
+      "name": "Create Gmail Outreach Draft",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        3300,
+        300
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YOUR_GMAIL_CREDENTIAL_ID",
+          "name": "Gmail OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "QualifiedLeads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "aaa63088-4a1e-4b37-b6d4-2abbc5a187c8",
+      "name": "Save Hot Leads (Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3560,
+        300
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $json.slackChannelId }}",
+          "mode": "id"
+        },
+        "text": "={{ $json.slackMsg }}",
+        "otherOptions": {}
+      },
+      "id": "df7d1c9a-ad67-4725-bc92-62ee17ddf7fe",
+      "name": "Alert Sales Channel (Slack)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        3560,
+        460
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "YOUR_SLACK_CREDENTIAL_ID",
+          "name": "Slack API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "WarmLeads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "633fd38c-152c-430b-8ce6-b1319e32cddf",
+      "name": "Save Warm Leads (Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2860,
+        600
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.telegramChatId }}",
+        "text": "={{ `📌 *Warm Show HN Lead (Score: ${$json.icpScore})*\\n*Startup:* ${$json.startupTitle} (${$json.upvotes} pts)\\n*Email:* ${$json.primaryEmail}\\n*Website:* ${$json.website}` }}",
+        "additionalFields": {
+          "parse_mode": "Markdown",
+          "disable_web_page_preview": true
+        }
+      },
+      "id": "f8603862-3064-4b43-afbb-e45fab432aa8",
+      "name": "Send Watch Alert (Telegram)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3160,
+        600
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "NeedsReview",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "f8e6ec4e-f4f9-4eaf-9651-a2a2431c8ac1",
+      "name": "Log Needs Review (Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2860,
+        780
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "leads",
+        "options": {}
+      },
+      "id": "6d3d7e01-a38b-488e-bfc0-c5275cc275c8",
+      "name": "Aggregate Daily Summary",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        3980,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Set Pipeline Config').first().json;\nconst leads = $input.first().json.leads || [];\nconst rowsHtml = leads.map(l => (\n  `<tr>`\n  + `<td style='padding:8px;border:1px solid #ddd'><b>${l.startupTitle}</b></td>`\n  + `<td style='padding:8px;border:1px solid #ddd'>${l.icpScore}/100</td>`\n  + `<td style='padding:8px;border:1px solid #ddd'>${l.upvotes} pts</td>`\n  + `<td style='padding:8px;border:1px solid #ddd'>${l.primaryEmail}</td>`\n  + `<td style='padding:8px;border:1px solid #ddd'>${l.techStack || 'N/A'}</td>`\n  + `<td style='padding:8px;border:1px solid #ddd'><a href='${l.website}'>Visit</a></td>`\n  + `</tr>`\n)).join('');\nconst html = `<h2>Daily Show HN Hot Launches Digest (${leads.length} Leads)</h2>`\n  + `<p>Gmail drafts have been created for every lead below.</p>`\n  + `<table style='border-collapse:collapse;width:100%;font-family:Arial,sans-serif;font-size:13px'>`\n  + `<tr style='background:#f4f4f4'><th style='padding:8px;border:1px solid #ddd;text-align:left'>Startup</th><th style='padding:8px;border:1px solid #ddd'>Score</th><th style='padding:8px;border:1px solid #ddd'>Traction</th><th style='padding:8px;border:1px solid #ddd'>Email</th><th style='padding:8px;border:1px solid #ddd'>Tech Stack</th><th style='padding:8px;border:1px solid #ddd'>Link</th></tr>`\n  + rowsHtml + `</table>`;\nreturn [{ json: { executiveEmail: cfg.executiveEmail, subject: `[Show HN Digest] ${leads.length} Hot Startups Ready for Outreach`, html } }];"
+      },
+      "id": "2c6e8ce3-53d4-4007-9ead-0d4d16ad0e8d",
+      "name": "Build HTML Executive Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4220,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.executiveEmail }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "html",
+        "message": "={{ $json.html }}",
+        "options": {}
+      },
+      "id": "97df4a5f-3840-4eb4-ab31-622e7762c019",
+      "name": "Send Daily HTML Digest (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        4460,
+        420
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YOUR_GMAIL_CREDENTIAL_ID",
+          "name": "Gmail OAuth2"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Daily Show HN Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Pipeline Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Test Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Pipeline Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Pipeline Config": {
+      "main": [
+        [
+          {
+            "node": "Fetch Show HN Launches (Apify)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read Seen Startups (Sheets)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Show HN Launches (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Wait & Merge Launches + CRM",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Scrape Error Alert (Slack)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Seen Startups (Sheets)": {
+      "main": [
+        [
+          {
+            "node": "Wait & Merge Launches + CRM",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Wait & Merge Launches + CRM": {
+      "main": [
+        [
+          {
+            "node": "Deduplicate & Filter Live URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deduplicate & Filter Live URLs": {
+      "main": [
+        [
+          {
+            "node": "Has New Launches?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has New Launches?": {
+      "main": [
+        [
+          {
+            "node": "Limit Enrichment Batch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No New Launches Today",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit Enrichment Batch": {
+      "main": [
+        [
+          {
+            "node": "Enrich Founder Email & Tech Stack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrich Founder Email & Tech Stack": {
+      "main": [
+        [
+          {
+            "node": "Score ICP Fit & Assign Tier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score ICP Fit & Assign Tier": {
+      "main": [
+        [
+          {
+            "node": "Route by Lead Tier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Lead Tier": {
+      "main": [
+        [
+          {
+            "node": "Generate AI Outreach (OpenAI JSON)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save Warm Leads (Sheets)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Needs Review (Sheets)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate AI Outreach (OpenAI JSON)": {
+      "main": [
+        [
+          {
+            "node": "Parse AI Email & Build Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI Email & Build Alerts": {
+      "main": [
+        [
+          {
+            "node": "Create Gmail Outreach Draft",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Save Hot Leads (Sheets)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert Sales Channel (Slack)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Aggregate Daily Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Warm Leads (Sheets)": {
+      "main": [
+        [
+          {
+            "node": "Send Watch Alert (Telegram)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Daily Summary": {
+      "main": [
+        [
+          {
+            "node": "Build HTML Executive Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build HTML Executive Digest": {
+      "main": [
+        [
+          {
+            "node": "Send Daily HTML Digest (Gmail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

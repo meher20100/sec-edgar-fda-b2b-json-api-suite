@@ -1,0 +1,1045 @@
+{
+  "name": "AI SEC 13F Hedge Fund Whales & 8-K Corporate Events Quant Pipeline (Apify, OpenAI, Gmail, Sheets, Slack & Telegram)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "# 🐋 AI SEC 13F Hedge Fund Whales & 8-K Quant Research Pipeline\n\n## Who is this for?\nQuant analysts, retail investors, and finance teams tracking top hedge fund 13F positions alongside corporate 8-K events.\n\n## How it works\n1. **Discover & Deduplicate:** Pulls fresh data from 2 Apify Actors (with Slack error alerting) and deduplicates against Google Sheets.\n2. **Enrich, Score & Tier:** Filters, caps batch size, scores priority (`0–100`), and routes items into 3 tiers.\n3. **AI Brief, Outreach & Digest:** Uses OpenAI (JSON mode) to create **Gmail Drafts**, sends **Slack/Telegram** alerts, and emails an **HTML Executive Digest**.\n\n## Setup Checklist\n1. Get a free Apify token ($5/mo credit) from [Mehdad DataLabs](https://apify.com/mehdad-datalabs):\n   - [SEC 13F Institutional Holdings Scraper](https://apify.com/mehdad-datalabs/sec-13f-institutional-holdings-hedge-fund-whale-scraper)\n   - [SEC 8-K Corporate Events Scraper](https://apify.com/mehdad-datalabs/sec-8k-corporate-events-ma-executive-change-scraper)\n2. Create a Google Sheet with tabs: `WhaleLog`, `WatchList`, and `ReviewQueue`.\n3. Open **Set Pipeline Config** and replace all `YOUR_...` placeholders.\n4. Connect **Google Sheets**, **OpenAI**, **Gmail**, **Slack**, and **Telegram** credentials.",
+        "height": 1000,
+        "width": 520,
+        "color": 5
+      },
+      "id": "fe98cea6-bb6d-48ba-9a72-30e61bc39ed6",
+      "name": "Sticky Note - Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -500,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Trigger & Fund Watchlist\n- **Scheduled Trigger:** Runs every 24 hours.\n- **Manual Test Trigger:** Run on demand.\n- **Set Pipeline Config:** Set `institutions`, `tickers`, and `minHoldingValueUsd`.",
+        "height": 1000,
+        "width": 560,
+        "color": 7
+      },
+      "id": "22cb7ef9-3175-4560-9363-d475eecd0917",
+      "name": "Sticky Note - Stage 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        60,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Parallel 13F + 8-K Ingestion\n- **Fetch SEC 13F Whales (Apify):** Institutional positions (errors → Slack).\n- **Fetch SEC 8-K Events (Apify):** Material corporate events.\n- **Read History (Sheets):** Deduplicates against `WhaleLog`.",
+        "height": 1000,
+        "width": 1020,
+        "color": 7
+      },
+      "id": "1d8f7596-e76a-4b76-bc96-18c547dbb421",
+      "name": "Sticky Note - Stage 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        660,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Position Sizing & Tier Assignment\n- **Limit Batch Size:** Caps at 15 positions.\n- **Score Priority & Assign Tier:** Mega-Whale (`$50M+`), Notable (`$10M–$50M`), or Watchlist.",
+        "height": 1000,
+        "width": 920,
+        "color": 7
+      },
+      "id": "9bdfb0ec-ca37-4a25-a875-ee56dc7973f2",
+      "name": "Sticky Note - Stage 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1720,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4. AI Quant Memo & 3-Tier Delivery\n- **Tier 1 (Mega Whale):** OpenAI JSON writes equity memo → **Gmail Draft**, logs `WhaleLog`, alerts **Slack**.\n- **Tier 2:** `WatchList` + **Telegram**.\n- **Tier 3:** `ReviewQueue`.",
+        "height": 1000,
+        "width": 1180,
+        "color": 7
+      },
+      "id": "308759fe-7206-40c1-ad4a-96b870788d08",
+      "name": "Sticky Note - Stage 4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2680,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 5. Executive HTML Quant Digest\n- **Aggregate Daily Summary:** Collects all Mega-Whale positions.\n- **Build HTML Executive Digest:** Formats a clean HTML table.\n- **Send HTML Executive Digest (Gmail):** Sends 1 daily research email.",
+        "height": 1000,
+        "width": 780,
+        "color": 7
+      },
+      "id": "9df7ef9d-c0d3-4cb3-ae3b-4ed59e432934",
+      "name": "Sticky Note - Stage 5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3900,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "ad1fcbd3-cad0-4a27-9954-57b3f2378c46",
+      "name": "Scheduled Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        140,
+        380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "e48b0dfb-62bf-4c8f-bc72-bbb4b758c749",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        140,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "850e318f-f24e-4f25-a15e-77992613ff1d",
+              "name": "apifyToken",
+              "value": "YOUR_APIFY_API_TOKEN",
+              "type": "string"
+            },
+            {
+              "id": "161943ec-23c2-476f-b4d3-0bfa41f5554b",
+              "name": "spreadsheetId",
+              "value": "YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "594bf6f5-0373-42a5-a0f8-076638f3a0e5",
+              "name": "executiveEmail",
+              "value": "YOUR_DIGEST_EMAIL",
+              "type": "string"
+            },
+            {
+              "id": "9e1b0af5-da6d-4486-bc56-6795f0cebd75",
+              "name": "slackChannelId",
+              "value": "YOUR_SLACK_CHANNEL_ID",
+              "type": "string"
+            },
+            {
+              "id": "867d0dab-ab88-4ba9-a1cd-a5aa43a106cd",
+              "name": "telegramChatId",
+              "value": "YOUR_TELEGRAM_CHAT_ID",
+              "type": "string"
+            },
+            {
+              "id": "a929fe5a-c038-4370-b347-461a74bd4fd8",
+              "name": "institutions",
+              "value": "Berkshire Hathaway, Citadel Advisors",
+              "type": "string"
+            },
+            {
+              "id": "077ca2ce-c37d-414f-ab40-435429dc2f74",
+              "name": "tickers",
+              "value": "AAPL, NVDA, MSFT, AMZN",
+              "type": "string"
+            },
+            {
+              "id": "443727cd-5fe0-4711-99be-7dda9eb79b46",
+              "name": "minHoldingValueUsd",
+              "value": 10000000,
+              "type": "number"
+            },
+            {
+              "id": "73d9f642-603a-4354-96b9-d24e4aa5bfea",
+              "name": "maxHoldings",
+              "value": 15,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "296e7d67-c2db-4468-b53b-68644bdb14b7",
+      "name": "Set Pipeline Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        400,
+        470
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/mehdad-datalabs~sec-13f-institutional-holdings-hedge-fund-whale-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $json.apifyToken }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ institutions: $json.institutions.split(\",\").map(s => s.trim()).filter(Boolean), minHoldingValueUsd: $json.minHoldingValueUsd, maxHoldingsPerInstitution: $json.maxHoldings }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "79666e3b-3f91-4078-87fe-57b18bea48b1",
+      "name": "Fetch SEC 13F Whales (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        740,
+        320
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Set Pipeline Config').first().json.slackChannelId }}",
+          "mode": "id"
+        },
+        "text": "={{ `⚠️ *SEC 13F Whales Pipeline Error:* ${$json.error?.message || $json.message || 'Apify HTTP call failed. Check token or quota.'}` }}",
+        "otherOptions": {}
+      },
+      "id": "8df2fe31-412e-45ad-9b84-94bc4358b4fd",
+      "name": "Send Scrape Error Alert (Slack)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        980,
+        780
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "YOUR_SLACK_CREDENTIAL_ID",
+          "name": "Slack API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "WhaleLog",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "b2dd17aa-d7dc-4a1a-9a63-b3e943f8b0f5",
+      "name": "Read History (Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        740,
+        620
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 3
+      },
+      "id": "5ec2b62a-ffa7-4c5f-844c-091acf24e74d",
+      "name": "Wait & Merge Sources",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1020,
+        470
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const holdings = $('Fetch SEC 13F Whales (Apify)').all().map(i => i.json);\nconst events = $('Fetch SEC 8-K Events (Apify)').all().map(i => i.json);\nconst seen = new Set($('Read History (Sheets)').all().map(i => String(i.json.positionKey || '')).filter(Boolean));\nconst evSummary = events.slice(0,3).map(e => `${e.ticker || ''}: ${e.eventSummary || e.formType || '8-K'}`).join(' | ');\nconst out = [];\nfor (const h of holdings) {\n  const inst = String(h.institution || h.managerName || 'Hedge Fund');\n  const issuer = String(h.issuerName || h.companyName || h.cusip || '').trim();\n  if (!issuer) continue;\n  const val = Number(h.valueUsd || h.holdingValueUsd || h.value || 0);\n  const key = `13F::${inst}::${issuer}::${h.reportDate || ''}`;\n  if (seen.has(key)) continue; seen.add(key);\n  const tier = val >= 50000000 ? 'tier1' : (val >= 10000000 ? 'tier2' : 'tier3');\n  out.push({ json: { positionKey: key, institution: inst, issuer, valueUsd: val, shares: Number(h.shares || 0), reportDate: String(h.reportDate || ''), eventContext: evSummary || 'No recent 8-K', initialTier: tier } });\n}\nout.sort((a,b) => b.json.valueUsd - a.json.valueUsd);\nreturn out;"
+      },
+      "id": "3e701bc2-bcbf-4f63-8c06-d0f324ba9b8a",
+      "name": "Deduplicate & Prepare Batch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1260,
+        470
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "f9ddd259-b369-436c-af14-bd55d8d0ac0f",
+              "leftValue": "={{ $json.positionKey }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c710689a-1a96-44bb-b564-1076f132960d",
+      "name": "Has New Records?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1490,
+        470
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "9f2555ce-bf2a-4ad7-9b2a-76a53f08ddb1",
+      "name": "No New Records Today",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1800,
+        740
+      ]
+    },
+    {
+      "parameters": {
+        "maxItems": 15
+      },
+      "id": "c38f0d85-b135-4833-968c-766991af857b",
+      "name": "Limit Batch Size",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        1800,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Set Pipeline Config').first().json;\nreturn $input.all().map(it => {\n  const b = it.json;\n  return { json: { ...b, spreadsheetId: cfg.spreadsheetId, slackChannelId: cfg.slackChannelId, telegramChatId: cfg.telegramChatId, executiveEmail: cfg.executiveEmail, draftTo: cfg.executiveEmail, tier: b.initialTier || 'tier3', telegramMsg: `🐋 *SEC 13F Position*\\n*Fund:* ${b.institution}\\n*Issuer:* ${b.issuer}\\n*Value:* $${Number(b.valueUsd).toLocaleString('en-US')}` } };\n});"
+      },
+      "id": "9af84687-bd97-4be4-8988-f518e36ded7f",
+      "name": "Score Priority & Assign Tier",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2240,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.tier }}",
+                    "rightValue": "tier1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tier 1: Mega Whale ($50M+)"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.tier }}",
+                    "rightValue": "tier2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tier 2: Notable Position"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.tier }}",
+                    "rightValue": "tier3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tier 3: Watchlist"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d8f7f6dc-6195-4b54-bc22-11f699174454",
+      "name": "Route by Priority Tier",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2460,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ `Return valid JSON only with keys subjectLine and emailBody (3 concise sentences summarizing this SEC 13F institutional position and 8-K context).\\nFund: ${$json.institution}\\nIssuer: ${$json.issuer}\\nValue USD: $${$json.valueUsd}\\nShares: ${$json.shares}\\nRecent 8-K Context: ${$json.eventContext}` }}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "d3009328-1422-4f33-bab0-615c7353af28",
+      "name": "Generate AI Brief (OpenAI JSON)",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        2760,
+        340
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_OPENAI_CREDENTIAL_ID",
+          "name": "OpenAI API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $('Route by Priority Tier').all(0);\nreturn rows.map((r, i) => {\n  const d = r.json; const raw = $input.all()[i]?.json?.message?.content || '{}';\n  let p = {}; try { p = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch(e) {}\n  const subjectLine = p.subjectLine || `[13F Whale] ${d.institution} -> ${d.issuer}`;\n  const emailBody = p.emailBody || `${d.institution} reported $${Number(d.valueUsd).toLocaleString('en-US')} in ${d.issuer}.`;\n  const slackMsg = `🐋 *MEGA 13F WHALE POSITION*\\n*Fund:* ${d.institution}\\n*Issuer:* ${d.issuer}\\n*Value:* $${Number(d.valueUsd).toLocaleString('en-US')}`;\n  return { json: { ...d, subjectLine, emailBody, slackMsg } };\n});"
+      },
+      "id": "e46afea5-b35e-4b0c-ace8-8078760c230d",
+      "name": "Parse AI JSON & Build Alerts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3020,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "operation": "create",
+        "subject": "={{ $json.subjectLine }}",
+        "message": "={{ $json.emailBody }}",
+        "options": {
+          "sendTo": "={{ $json.draftTo }}"
+        }
+      },
+      "id": "7a49a9cf-e4d5-4d6f-803a-04b451304460",
+      "name": "Create Gmail Draft",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        3300,
+        300
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YOUR_GMAIL_CREDENTIAL_ID",
+          "name": "Gmail OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "WhaleLog",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "5c02b5a7-20b7-4b93-80cc-83c2da212b16",
+      "name": "Save WhaleLog (Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3560,
+        300
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $json.slackChannelId }}",
+          "mode": "id"
+        },
+        "text": "={{ $json.slackMsg }}",
+        "otherOptions": {}
+      },
+      "id": "ee8f1033-0bb3-4749-a217-3aa983573168",
+      "name": "Send Priority Alert (Slack)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        3560,
+        460
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "YOUR_SLACK_CREDENTIAL_ID",
+          "name": "Slack API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "WatchList",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "dd820401-0b07-4dd6-b0bb-66f8c6ae21ec",
+      "name": "Save WatchList (Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2860,
+        600
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.telegramChatId }}",
+        "text": "={{ $json.telegramMsg }}",
+        "additionalFields": {
+          "parse_mode": "Markdown",
+          "disable_web_page_preview": true
+        }
+      },
+      "id": "92b2f633-ac05-4f33-acae-e923d8df1271",
+      "name": "Send Watch Alert (Telegram)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3160,
+        600
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "ReviewQueue",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "7dcf9dd4-77c9-4f2b-9e2b-dd3000de0088",
+      "name": "Save ReviewQueue (Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2860,
+        780
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "records",
+        "options": {}
+      },
+      "id": "10748bcc-0432-4240-906e-ffe330569e14",
+      "name": "Aggregate Daily Summary",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        3980,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Set Pipeline Config').first().json;\nconst rows = $input.first().json.records || [];\nconst tr = rows.map(r => `<tr><td style='padding:8px;border:1px solid #ddd'><b>${r.institution}</b></td><td style='padding:8px;border:1px solid #ddd'>${r.issuer}</td><td style='padding:8px;border:1px solid #ddd'>$${Number(r.valueUsd).toLocaleString('en-US')}</td><td style='padding:8px;border:1px solid #ddd'>${r.reportDate}</td></tr>`).join('');\nreturn [{ json: { executiveEmail: cfg.executiveEmail, subject: `[13F Quant Digest] ${rows.length} Mega-Whale Positions`, html: `<h2>Daily SEC 13F Whale Digest (${rows.length})</h2><table style='border-collapse:collapse;width:100%;font-family:Arial,sans-serif;font-size:13px'><tr style='background:#f4f4f4'><th>Fund</th><th>Issuer</th><th>Value (USD)</th><th>Report Date</th></tr>${tr}</table>` } }];"
+      },
+      "id": "2dfb01a3-2348-4321-8191-58a73bef4a7d",
+      "name": "Build HTML Executive Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4220,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.executiveEmail }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "html",
+        "message": "={{ $json.html }}",
+        "options": {}
+      },
+      "id": "cf648384-93d2-4a48-8c88-13e5e84ebc2f",
+      "name": "Send HTML Executive Digest (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        4460,
+        420
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YOUR_GMAIL_CREDENTIAL_ID",
+          "name": "Gmail OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/mehdad-datalabs~sec-8k-corporate-events-ma-executive-change-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $('Set Pipeline Config').first().json.apifyToken }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ tickers: $json.tickers.split(\",\").map(s => s.trim()).filter(Boolean), maxFilingsPerTicker: 3 }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "3161649e-74b7-4f98-aa33-9b9ee5f4f962",
+      "name": "Fetch SEC 8-K Events (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        740,
+        470
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all();"
+      },
+      "id": "685a1bf0-b450-4e60-bd7a-7ae014504ddd",
+      "name": "Pass Batch to Scoring",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2020,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Scheduled Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Pipeline Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Test Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Pipeline Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Pipeline Config": {
+      "main": [
+        [
+          {
+            "node": "Fetch SEC 13F Whales (Apify)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch SEC 8-K Events (Apify)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read History (Sheets)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch SEC 13F Whales (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Wait & Merge Sources",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Scrape Error Alert (Slack)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read History (Sheets)": {
+      "main": [
+        [
+          {
+            "node": "Wait & Merge Sources",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Wait & Merge Sources": {
+      "main": [
+        [
+          {
+            "node": "Deduplicate & Prepare Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deduplicate & Prepare Batch": {
+      "main": [
+        [
+          {
+            "node": "Has New Records?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has New Records?": {
+      "main": [
+        [
+          {
+            "node": "Limit Batch Size",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No New Records Today",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score Priority & Assign Tier": {
+      "main": [
+        [
+          {
+            "node": "Route by Priority Tier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Priority Tier": {
+      "main": [
+        [
+          {
+            "node": "Generate AI Brief (OpenAI JSON)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save WatchList (Sheets)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save ReviewQueue (Sheets)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate AI Brief (OpenAI JSON)": {
+      "main": [
+        [
+          {
+            "node": "Parse AI JSON & Build Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI JSON & Build Alerts": {
+      "main": [
+        [
+          {
+            "node": "Create Gmail Draft",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Save WhaleLog (Sheets)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Priority Alert (Slack)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Aggregate Daily Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save WatchList (Sheets)": {
+      "main": [
+        [
+          {
+            "node": "Send Watch Alert (Telegram)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Daily Summary": {
+      "main": [
+        [
+          {
+            "node": "Build HTML Executive Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build HTML Executive Digest": {
+      "main": [
+        [
+          {
+            "node": "Send HTML Executive Digest (Gmail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch SEC 8-K Events (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Wait & Merge Sources",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Limit Batch Size": {
+      "main": [
+        [
+          {
+            "node": "Pass Batch to Scoring",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pass Batch to Scoring": {
+      "main": [
+        [
+          {
+            "node": "Score Priority & Assign Tier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

@@ -1,0 +1,1016 @@
+{
+  "name": "AI Hiring-Intent B2B Lead Gen & Outreach Pipeline (Apify Greenhouse/Lever, OpenAI, Gmail, Sheets, Slack & Telegram)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "# 💼 AI Hiring-Intent B2B Lead Gen (Greenhouse & Lever)\n\n## Who is this for?\nB2B sales teams, recruiters, and SaaS agencies targeting companies actively hiring AI, engineering, or sales roles right now.\n\n## How it works\n1. **Discover & Deduplicate:** Pulls fresh data from 2 Apify Actors (with Slack error alerting) and deduplicates against Google Sheets.\n2. **Enrich, Score & Tier:** Filters, caps batch size, scores priority (`0–100`), and routes items into 3 tiers.\n3. **AI Brief, Outreach & Digest:** Uses OpenAI (JSON mode) to create **Gmail Drafts**, sends **Slack/Telegram** alerts, and emails an **HTML Executive Digest**.\n\n## Setup Checklist\n1. Get a free Apify token ($5/mo credit) from [Mehdad DataLabs](https://apify.com/mehdad-datalabs):\n   - [Greenhouse & Lever Jobs API](https://apify.com/mehdad-datalabs/greenhouse-lever-tech-jobs-hiring-intent-b2b-scraper)\n   - [B2B Website Email & Tech Stack Enricher](https://apify.com/mehdad-datalabs/b2b-website-email-phone-social-links-tech-stack-scraper)\n2. Create a Google Sheet with tabs: `HiringLeads`, `WarmLeads`, and `NeedsReview`.\n3. Open **Set Pipeline Config** and replace all `YOUR_...` placeholders.\n4. Connect **Google Sheets**, **OpenAI**, **Gmail**, **Slack**, and **Telegram** credentials.",
+        "height": 1000,
+        "width": 520,
+        "color": 5
+      },
+      "id": "8e3c5cac-086f-4ade-860f-eb847a078376",
+      "name": "Sticky Note - Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -500,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Trigger & Target Accounts\n- **Scheduled Trigger:** Runs every 24 hours.\n- **Manual Test Trigger:** Run on demand.\n- **Set Pipeline Config:** Set `companySlugs`, `roleKeyword`, and `yourOffer`.",
+        "height": 1000,
+        "width": 560,
+        "color": 7
+      },
+      "id": "5b0da748-9a2f-460d-b43e-3d00327cade1",
+      "name": "Sticky Note - Stage 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        60,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Hiring Signal Discovery & Dedupe\n- **Fetch Hiring Jobs (Apify):** Queries Greenhouse & Lever boards (errors → Slack).\n- **Read History (Sheets):** Loads already-contacted companies from `HiringLeads`.\n- **Deduplicate & Prepare Batch:** Groups openings per company.",
+        "height": 1000,
+        "width": 1020,
+        "color": 7
+      },
+      "id": "f2b10d13-b1e0-417b-bf42-778bf9247ad5",
+      "name": "Sticky Note - Stage 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        660,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Website Enrichment & Intent Scoring\n- **Limit Batch Size:** Caps at 15 companies.\n- **Enrich Company Email & Tech:** Extracts contact emails, LinkedIn, and tech stack.\n- **Score Priority & Assign Tier:** Scores 0–100 based on email, tech stack & open roles.",
+        "height": 1000,
+        "width": 920,
+        "color": 7
+      },
+      "id": "15ee324a-b12e-4cb5-bea2-8f367d4ffba0",
+      "name": "Sticky Note - Stage 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1720,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4. AI Personalized Outreach & 3-Tier Delivery\n- **Tier 1 (70+):** OpenAI JSON drafts email referencing their open role → **Gmail Draft**, `HiringLeads`, **Slack**.\n- **Tier 2:** `WarmLeads` + **Telegram**.\n- **Tier 3:** `NeedsReview`.",
+        "height": 1000,
+        "width": 1180,
+        "color": 7
+      },
+      "id": "1b313582-85b4-4873-86e8-c8941f8cbd73",
+      "name": "Sticky Note - Stage 4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2680,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 5. Executive HTML Hiring Digest\n- **Aggregate Daily Summary:** Collects all Hot Hiring Leads.\n- **Build HTML Executive Digest:** Formats a lead summary table.\n- **Send HTML Executive Digest (Gmail):** Delivers 1 daily briefing.",
+        "height": 1000,
+        "width": 780,
+        "color": 7
+      },
+      "id": "f4098984-8cf1-4826-8c1b-a9bff58c82e6",
+      "name": "Sticky Note - Stage 5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3900,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "381e8ce0-6a2c-4f7c-88cb-29f2997d3c36",
+      "name": "Scheduled Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        140,
+        380
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "68c4e7af-ff42-4ced-a5bc-46333f680a6c",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        140,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aa64db33-3822-4f00-8682-5702af863d52",
+              "name": "apifyToken",
+              "value": "YOUR_APIFY_API_TOKEN",
+              "type": "string"
+            },
+            {
+              "id": "29cfb14b-6dde-4da3-93eb-945a1e5c228b",
+              "name": "spreadsheetId",
+              "value": "YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "7631d2fe-2eda-436d-b7ce-54d7e7369ad8",
+              "name": "executiveEmail",
+              "value": "YOUR_DIGEST_EMAIL",
+              "type": "string"
+            },
+            {
+              "id": "ee04f5ce-a9dc-476b-9c43-6e1a92977e7d",
+              "name": "slackChannelId",
+              "value": "YOUR_SLACK_CHANNEL_ID",
+              "type": "string"
+            },
+            {
+              "id": "8eed13e8-23a8-45f8-89b3-caa5e67d4459",
+              "name": "telegramChatId",
+              "value": "YOUR_TELEGRAM_CHAT_ID",
+              "type": "string"
+            },
+            {
+              "id": "2bed6e6c-f177-441f-998a-64d952d5a041",
+              "name": "companySlugs",
+              "value": "anthropic, scaleai, vercel, stripe",
+              "type": "string"
+            },
+            {
+              "id": "da4bb617-7eb4-400a-b1b2-c51c5fc59d82",
+              "name": "roleKeyword",
+              "value": "Engineer",
+              "type": "string"
+            },
+            {
+              "id": "187fdc3b-3385-40d1-bc99-cf652fca409a",
+              "name": "maxJobsPerCompany",
+              "value": 5,
+              "type": "number"
+            },
+            {
+              "id": "feb1b8f4-36c7-4c98-b075-bcc846ac95a1",
+              "name": "yourOffer",
+              "value": "We help scaling engineering and GTM teams automate structured data pipelines.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "50cefa68-dcb9-459a-9aba-30ff9200e8a5",
+      "name": "Set Pipeline Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        400,
+        470
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/mehdad-datalabs~greenhouse-lever-tech-jobs-hiring-intent-b2b-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $json.apifyToken }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ companyBoardSlugs: $json.companySlugs.split(\",\").map(s => s.trim()).filter(Boolean), roleKeywordFilter: $json.roleKeyword, maxJobsPerCompany: $json.maxJobsPerCompany }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "74b525a7-9325-4f34-9051-826624d34bf8",
+      "name": "Fetch Hiring Jobs (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        740,
+        360
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Set Pipeline Config').first().json.slackChannelId }}",
+          "mode": "id"
+        },
+        "text": "={{ `⚠️ *Hiring Intent Pipeline Error:* ${$json.error?.message || $json.message || 'Apify HTTP call failed. Check token or quota.'}` }}",
+        "otherOptions": {}
+      },
+      "id": "12642930-c28a-4d51-b4ce-8f1f5ce3c293",
+      "name": "Send Scrape Error Alert (Slack)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        980,
+        780
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "YOUR_SLACK_CREDENTIAL_ID",
+          "name": "Slack API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "HiringLeads",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "a4c0cc48-2506-451d-9cc7-df6588e3c9e1",
+      "name": "Read History (Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        740,
+        580
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 2
+      },
+      "id": "f5777cb8-3821-4814-bf54-0cf0bfbf6770",
+      "name": "Wait & Merge Sources",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1020,
+        470
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const jobs = $('Fetch Hiring Jobs (Apify)').all().map(i => i.json);\nconst seen = new Set($('Read History (Sheets)').all().map(i => String(i.json.companyKey || '').toLowerCase()).filter(Boolean));\nconst byCo = {};\nfor (const j of jobs) {\n  const co = String(j.company || j.companyName || '').trim();\n  if (!co) continue;\n  const k = co.toLowerCase();\n  if (seen.has(k)) continue;\n  if (!byCo[k]) byCo[k] = { companyKey: k, company: co, roles: [], website: `https://${k.replace(/[^a-z0-9]/g,'')}.com`, ats: String(j.ats || j.source || 'Greenhouse/Lever') };\n  byCo[k].roles.push(String(j.title || j.jobTitle || 'Open Role'));\n}\nreturn Object.values(byCo).map(c => ({ json: { ...c, openRoleCount: c.roles.length, sampleRoles: c.roles.slice(0,3).join('; ') } }));"
+      },
+      "id": "58121f9d-afb3-4282-bca3-30fee7373cbc",
+      "name": "Deduplicate & Prepare Batch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1260,
+        470
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "7990e9bf-5637-4336-8565-84b69ab9cc49",
+              "leftValue": "={{ $json.companyKey }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "3133d1e9-807c-4ab0-8deb-55ad2c3b9dab",
+      "name": "Has New Records?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1490,
+        470
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "988d1a66-34c5-41bb-8b7f-28f9d068d058",
+      "name": "No New Records Today",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1800,
+        740
+      ]
+    },
+    {
+      "parameters": {
+        "maxItems": 15
+      },
+      "id": "c72a863d-286b-4cb2-8588-070d8ac39c61",
+      "name": "Limit Batch Size",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        1800,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Set Pipeline Config').first().json;\nconst base = $('Limit Batch Size').all();\nreturn $input.all().map((it, i) => {\n  const e = it.json; const b = base[i]?.json || {};\n  const emails = Array.isArray(e.emails) ? e.emails : [];\n  const tech = Array.isArray(e.techStack) ? e.techStack.join(', ') : '';\n  const score = (emails.length > 0 ? 45 : 0) + (tech ? 25 : 0) + (Number(b.openRoleCount || 0) >= 2 ? 30 : 15);\n  const tier = emails.length === 0 ? 'tier3' : (score >= 70 ? 'tier1' : 'tier2');\n  return { json: { ...b, spreadsheetId: cfg.spreadsheetId, slackChannelId: cfg.slackChannelId, telegramChatId: cfg.telegramChatId, executiveEmail: cfg.executiveEmail, yourOffer: cfg.yourOffer, primaryEmail: emails[0] || '', draftTo: emails[0] || cfg.executiveEmail, techStack: tech, intentScore: score, tier, telegramMsg: `💼 *Warm Hiring Lead (${score}/100)*\\n*Company:* ${b.company}\\n*Roles:* ${b.sampleRoles}\\n*Email:* ${emails[0] || 'N/A'}` } };\n});"
+      },
+      "id": "81da0cd3-8bf3-45c5-b4f8-a3770103d52c",
+      "name": "Score Priority & Assign Tier",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2240,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.tier }}",
+                    "rightValue": "tier1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tier 1: Hot Hiring Lead (70+)"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.tier }}",
+                    "rightValue": "tier2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tier 2: Warm Lead (40-69)"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.tier }}",
+                    "rightValue": "tier3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tier 3: No Email"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "99705bbf-e476-4775-94e7-9954bb127bfe",
+      "name": "Route by Priority Tier",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2460,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ `Return valid JSON only with keys subjectLine and emailBody (3 concise sentences referencing their active hiring signal).\\nCompany: ${$json.company}\\nHiring for: ${$json.sampleRoles}\\nTech stack: ${$json.techStack || 'modern stack'}\\nOffer: ${$json.yourOffer}` }}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "55488c14-b812-4c5f-85e5-8d950d64f5b7",
+      "name": "Generate AI Brief (OpenAI JSON)",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        2760,
+        340
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_OPENAI_CREDENTIAL_ID",
+          "name": "OpenAI API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $('Route by Priority Tier').all(0);\nreturn rows.map((r, i) => {\n  const d = r.json; const raw = $input.all()[i]?.json?.message?.content || '{}';\n  let p = {}; try { p = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch(e) {}\n  const subjectLine = p.subjectLine || `Quick note re: ${d.company}'s hiring growth`;\n  const emailBody = p.emailBody || `Saw ${d.company} is hiring for ${d.sampleRoles}. ${d.yourOffer}`;\n  const slackMsg = `💼 *HOT HIRING LEAD (${d.intentScore}/100)*\\n*Company:* ${d.company} (${d.openRoleCount} roles)\\n*Email:* ${d.primaryEmail}\\n*Roles:* ${d.sampleRoles}`;\n  return { json: { ...d, subjectLine, emailBody, slackMsg } };\n});"
+      },
+      "id": "696808c9-29a6-426c-b01d-1cc9ab00aa28",
+      "name": "Parse AI JSON & Build Alerts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3020,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "operation": "create",
+        "subject": "={{ $json.subjectLine }}",
+        "message": "={{ $json.emailBody }}",
+        "options": {
+          "sendTo": "={{ $json.draftTo }}"
+        }
+      },
+      "id": "4ac9f0a2-21d3-4abe-b7c0-37b297eaccaa",
+      "name": "Create Gmail Draft",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        3300,
+        300
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YOUR_GMAIL_CREDENTIAL_ID",
+          "name": "Gmail OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "HiringLeads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "a0cfb54c-9a07-41fd-be9d-0b54c3da6b7f",
+      "name": "Save HiringLeads (Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3560,
+        300
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $json.slackChannelId }}",
+          "mode": "id"
+        },
+        "text": "={{ $json.slackMsg }}",
+        "otherOptions": {}
+      },
+      "id": "529686c8-4591-4d28-a4fd-a7cb5866a6f3",
+      "name": "Send Priority Alert (Slack)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        3560,
+        460
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "YOUR_SLACK_CREDENTIAL_ID",
+          "name": "Slack API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "WarmLeads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "f36f5a91-6661-42de-9454-15100eea68cd",
+      "name": "Save WarmLeads (Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2860,
+        600
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.telegramChatId }}",
+        "text": "={{ $json.telegramMsg }}",
+        "additionalFields": {
+          "parse_mode": "Markdown",
+          "disable_web_page_preview": true
+        }
+      },
+      "id": "aa881dd7-ec5f-450f-ba7f-ff13085b3bde",
+      "name": "Send Watch Alert (Telegram)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3160,
+        600
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "NeedsReview",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      },
+      "id": "d5d47760-5c09-406b-9e5c-0f77a2c0af12",
+      "name": "Save NeedsReview (Sheets)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2860,
+        780
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "records",
+        "options": {}
+      },
+      "id": "c6743205-574a-460c-bfcd-0dd8dfcb6ed0",
+      "name": "Aggregate Daily Summary",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        3980,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Set Pipeline Config').first().json;\nconst rows = $input.first().json.records || [];\nconst tr = rows.map(r => `<tr><td style='padding:8px;border:1px solid #ddd'><b>${r.company}</b></td><td style='padding:8px;border:1px solid #ddd'>${r.intentScore}/100</td><td style='padding:8px;border:1px solid #ddd'>${r.sampleRoles}</td><td style='padding:8px;border:1px solid #ddd'>${r.primaryEmail}</td></tr>`).join('');\nreturn [{ json: { executiveEmail: cfg.executiveEmail, subject: `[Hiring Intent Digest] ${rows.length} Hot Accounts`, html: `<h2>Daily Hiring-Intent Leads (${rows.length})</h2><table style='border-collapse:collapse;width:100%;font-family:Arial,sans-serif;font-size:13px'><tr style='background:#f4f4f4'><th>Company</th><th>Score</th><th>Open Roles</th><th>Email</th></tr>${tr}</table>` } }];"
+      },
+      "id": "2e745166-a734-4506-b91f-9d1d0fe966f5",
+      "name": "Build HTML Executive Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4220,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.executiveEmail }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "html",
+        "message": "={{ $json.html }}",
+        "options": {}
+      },
+      "id": "f249fd83-a317-42f8-845f-9a737a54ad61",
+      "name": "Send HTML Executive Digest (Gmail)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        4460,
+        420
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YOUR_GMAIL_CREDENTIAL_ID",
+          "name": "Gmail OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/mehdad-datalabs~b2b-website-email-phone-social-links-tech-stack-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $('Set Pipeline Config').first().json.apifyToken }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ websites: [$json.website] }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "b872484e-f057-4992-ad1d-090e985ab705",
+      "name": "Enrich Company Email & Tech",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2020,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Scheduled Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Pipeline Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Test Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Pipeline Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Pipeline Config": {
+      "main": [
+        [
+          {
+            "node": "Fetch Hiring Jobs (Apify)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read History (Sheets)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Hiring Jobs (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Wait & Merge Sources",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Scrape Error Alert (Slack)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read History (Sheets)": {
+      "main": [
+        [
+          {
+            "node": "Wait & Merge Sources",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Wait & Merge Sources": {
+      "main": [
+        [
+          {
+            "node": "Deduplicate & Prepare Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deduplicate & Prepare Batch": {
+      "main": [
+        [
+          {
+            "node": "Has New Records?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has New Records?": {
+      "main": [
+        [
+          {
+            "node": "Limit Batch Size",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No New Records Today",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score Priority & Assign Tier": {
+      "main": [
+        [
+          {
+            "node": "Route by Priority Tier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Priority Tier": {
+      "main": [
+        [
+          {
+            "node": "Generate AI Brief (OpenAI JSON)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save WarmLeads (Sheets)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save NeedsReview (Sheets)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate AI Brief (OpenAI JSON)": {
+      "main": [
+        [
+          {
+            "node": "Parse AI JSON & Build Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI JSON & Build Alerts": {
+      "main": [
+        [
+          {
+            "node": "Create Gmail Draft",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Save HiringLeads (Sheets)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Priority Alert (Slack)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Aggregate Daily Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save WarmLeads (Sheets)": {
+      "main": [
+        [
+          {
+            "node": "Send Watch Alert (Telegram)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Daily Summary": {
+      "main": [
+        [
+          {
+            "node": "Build HTML Executive Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build HTML Executive Digest": {
+      "main": [
+        [
+          {
+            "node": "Send HTML Executive Digest (Gmail)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit Batch Size": {
+      "main": [
+        [
+          {
+            "node": "Enrich Company Email & Tech",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrich Company Email & Tech": {
+      "main": [
+        [
+          {
+            "node": "Score Priority & Assign Tier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
