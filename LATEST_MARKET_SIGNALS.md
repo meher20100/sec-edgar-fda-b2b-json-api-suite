@@ -1,22 +1,22 @@
-# Automating Institutional Hedge Fund & Whale Portfolio Filings (SEC Form 13F-HR) in Python & Claude MCP (Dec 19, 2026)
+# Automating Audited US-GAAP XBRL Financial Statements (SEC Form 10-K & 10-Q) in Python & Claude MCP (Dec 21, 2026)
 
-Extracting and normalizing **Institutional Hedge Fund & Whale Portfolio Filings (SEC Form 13F-HR)** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **extracting quarterly institutional holdings, CUSIPs, portfolio weights (%), and Put/Call option positions**.
+Extracting and normalizing **Audited US-GAAP XBRL Financial Statements (SEC Form 10-K & 10-Q)** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **normalizing quarterly and annual Revenue, Net Income, Diluted EPS, Cash Flow, and Balance Sheet metrics**.
 
-Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[SEC Form 13F Institutional Holdings & Hedge Fund Whale Scraper](https://apify.com/mehdad-datalabs/sec-13f-institutional-holdings-hedge-fund-whale-scraper)** by **Mehdad DataLabs**.
+Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[SEC 10-K & 10-Q XBRL Financial Statements & Earnings API](https://apify.com/mehdad-datalabs/sec-10k-10q-xbrl-financial-statements-earnings-api)** by **Mehdad DataLabs**.
 
 ---
 
-## Live Market & Regulatory Activity Snapshot (Dec 19, 2026)
+## Live Market & Regulatory Activity Snapshot (Dec 21, 2026)
 
-Here is a live sample of recent activity across tracked benchmark tickers (BRK-A, BLK, NVDA, MSFT):
+Here is a live sample of recent activity across tracked benchmark tickers (MSFT, NVDA, GOOGL, AAPL):
 
-**1. BERKSHIRE HATHAWAY INC (BRK-A)** — Industry: Fire, Marine & Casualty Insurance | Latest Filing: Form 4 (Filed: 2026-12-18)
+**1. MICROSOFT CORP (MSFT)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-15)
 
-**2. BlackRock, Inc. (BLK)** — Industry: Security Brokers, Dealers & Flotation Companies | Latest Filing: Form 4 (Filed: 2026-11-25)
+**2. NVIDIA CORP (NVDA)** — Industry: Semiconductors & Related Devices | Latest Filing: Form 4 (Filed: 2026-12-16)
 
-**3. NVIDIA CORP (NVDA)** — Industry: Semiconductors & Related Devices | Latest Filing: Form 4 (Filed: 2026-12-16)
+**3. Alphabet Inc. (GOOGL)** — Industry: Services-Computer Programming, Data Processing, Etc. | Latest Filing: Form 4 (Filed: 2026-12-17)
 
-**4. MICROSOFT CORP (MSFT)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-15)
+**4. Apple Inc. (AAPL)** — Industry: Electronic Computers | Latest Filing: Form 4 (Filed: 2026-12-17)
 
 ---
 
@@ -28,7 +28,7 @@ Install the official Python client:
 pip install apify-client pandas
 ```
 
-Call the **[SEC Form 13F Institutional Holdings & Hedge Fund Whale Scraper](https://apify.com/mehdad-datalabs/sec-13f-institutional-holdings-hedge-fund-whale-scraper)** endpoint directly from Python:
+Call the **[SEC 10-K & 10-Q XBRL Financial Statements & Earnings API](https://apify.com/mehdad-datalabs/sec-10k-10q-xbrl-financial-statements-earnings-api)** endpoint directly from Python:
 
 ```python
 from apify_client import ApifyClient
@@ -37,7 +37,7 @@ import pandas as pd
 client = ApifyClient("YOUR_APIFY_API_TOKEN")
 
 # Run the Actor and wait for results
-run = client.actor("mehdad-datalabs/sec-13f-institutional-holdings-hedge-fund-whale-scraper").call()
+run = client.actor("mehdad-datalabs/sec-10k-10q-xbrl-financial-statements-earnings-api").call()
 
 # Load clean JSON records into a Pandas DataFrame
 items = client.dataset(run["defaultDatasetId"]).list_items().items
@@ -51,11 +51,11 @@ print(df.head())
 
 This Actor is natively compatible with Apify's **Model Context Protocol (MCP)** server (`@apify/actors-mcp-server`). You can also trigger it on a daily schedule inside **n8n, Make, Clay, or Zapier** to route real-time alerts into Slack, Telegram, HubSpot, or Google Sheets.
 
-**1. Live API Playground:** [SEC Form 13F Institutional Holdings & Hedge Fund Whale Scraper](https://apify.com/mehdad-datalabs/sec-13f-institutional-holdings-hedge-fund-whale-scraper)
+**1. Live API Playground:** [SEC 10-K & 10-Q XBRL Financial Statements & Earnings API](https://apify.com/mehdad-datalabs/sec-10k-10q-xbrl-financial-statements-earnings-api)
 
-**2. Related API:** [SEC Form 8-K Corporate Events, M&A & Executive Change Scraper](https://apify.com/mehdad-datalabs/sec-8k-corporate-events-ma-executive-change-scraper)
+**2. Related API:** [SEC Schedule 13D & 13G Activist Investor & 5%+ Ownership API](https://apify.com/mehdad-datalabs/sec-schedule-13d-13g-activist-investor-ownership-api)
 
-**3. Related API:** [SEC 10-K & 10-Q XBRL Financial Statements & Earnings API](https://apify.com/mehdad-datalabs/sec-10k-10q-xbrl-financial-statements-earnings-api)
+**3. Related API:** [SEC Form S-1 IPO Pipeline & Form 144 Insider Sale Notice API](https://apify.com/mehdad-datalabs/sec-ipo-s1-form144-insider-sale-scraper)
 
 **4. Open-Source Python SDK & Full 41-API Directory on GitHub:** [https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite](https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite)
 
