@@ -1,22 +1,22 @@
-# Automating Audited US-GAAP XBRL Financial Statements (SEC Form 10-K & 10-Q) in Python & Claude MCP (Dec 21, 2026)
+# Automating Pre-IPO Tech Registrations & Rule 144 Restricted Stock Sales (Form S-1 & 144) in Python & Claude MCP (Dec 23, 2026)
 
-Extracting and normalizing **Audited US-GAAP XBRL Financial Statements (SEC Form 10-K & 10-Q)** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **normalizing quarterly and annual Revenue, Net Income, Diluted EPS, Cash Flow, and Balance Sheet metrics**.
+Extracting and normalizing **Pre-IPO Tech Registrations & Rule 144 Restricted Stock Sales (Form S-1 & 144)** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **catching Rule 144 founder/VC proposed restricted stock sales and Form S-1/S-3 dilution filings early**.
 
-Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[SEC 10-K & 10-Q XBRL Financial Statements & Earnings API](https://apify.com/mehdad-datalabs/sec-10k-10q-xbrl-financial-statements-earnings-api)** by **Mehdad DataLabs**.
+Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[SEC Form S-1 IPO Pipeline & Form 144 Insider Sale Notice API](https://apify.com/mehdad-datalabs/sec-ipo-s1-form144-insider-sale-scraper)** by **Mehdad DataLabs**.
 
 ---
 
-## Live Market & Regulatory Activity Snapshot (Dec 21, 2026)
+## Live Market & Regulatory Activity Snapshot (Dec 23, 2026)
 
-Here is a live sample of recent activity across tracked benchmark tickers (MSFT, NVDA, GOOGL, AAPL):
+Here is a live sample of recent activity across tracked benchmark tickers (PLTR, RDDT, ARM, NVDA):
 
-**1. MICROSOFT CORP (MSFT)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-15)
+**1. Palantir Technologies Inc. (PLTR)** — Industry: Services-Prepackaged Software | Latest Filing: Form 4 (Filed: 2026-12-21)
 
-**2. NVIDIA CORP (NVDA)** — Industry: Semiconductors & Related Devices | Latest Filing: Form 4 (Filed: 2026-12-16)
+**2. Reddit, Inc. (RDDT)** — Industry: Services-Computer Processing & Data Preparation | Latest Filing: Form 144 (Filed: 2026-12-22)
 
-**3. Alphabet Inc. (GOOGL)** — Industry: Services-Computer Programming, Data Processing, Etc. | Latest Filing: Form 4 (Filed: 2026-12-17)
+**3. ARM HOLDINGS PLC /UK (ARM)** — Industry: Semiconductors & Related Devices | Latest Filing: Form 4 (Filed: 2026-11-23)
 
-**4. Apple Inc. (AAPL)** — Industry: Electronic Computers | Latest Filing: Form 4 (Filed: 2026-12-17)
+**4. NVIDIA CORP (NVDA)** — Industry: Semiconductors & Related Devices | Latest Filing: Form 4 (Filed: 2026-12-16)
 
 ---
 
@@ -28,7 +28,7 @@ Install the official Python client:
 pip install apify-client pandas
 ```
 
-Call the **[SEC 10-K & 10-Q XBRL Financial Statements & Earnings API](https://apify.com/mehdad-datalabs/sec-10k-10q-xbrl-financial-statements-earnings-api)** endpoint directly from Python:
+Call the **[SEC Form S-1 IPO Pipeline & Form 144 Insider Sale Notice API](https://apify.com/mehdad-datalabs/sec-ipo-s1-form144-insider-sale-scraper)** endpoint directly from Python:
 
 ```python
 from apify_client import ApifyClient
@@ -37,7 +37,7 @@ import pandas as pd
 client = ApifyClient("YOUR_APIFY_API_TOKEN")
 
 # Run the Actor and wait for results
-run = client.actor("mehdad-datalabs/sec-10k-10q-xbrl-financial-statements-earnings-api").call()
+run = client.actor("mehdad-datalabs/sec-ipo-s1-form144-insider-sale-scraper").call()
 
 # Load clean JSON records into a Pandas DataFrame
 items = client.dataset(run["defaultDatasetId"]).list_items().items
@@ -51,11 +51,11 @@ print(df.head())
 
 This Actor is natively compatible with Apify's **Model Context Protocol (MCP)** server (`@apify/actors-mcp-server`). You can also trigger it on a daily schedule inside **n8n, Make, Clay, or Zapier** to route real-time alerts into Slack, Telegram, HubSpot, or Google Sheets.
 
-**1. Live API Playground:** [SEC 10-K & 10-Q XBRL Financial Statements & Earnings API](https://apify.com/mehdad-datalabs/sec-10k-10q-xbrl-financial-statements-earnings-api)
+**1. Live API Playground:** [SEC Form S-1 IPO Pipeline & Form 144 Insider Sale Notice API](https://apify.com/mehdad-datalabs/sec-ipo-s1-form144-insider-sale-scraper)
 
-**2. Related API:** [SEC Schedule 13D & 13G Activist Investor & 5%+ Ownership API](https://apify.com/mehdad-datalabs/sec-schedule-13d-13g-activist-investor-ownership-api)
+**2. Related API:** [SEC Form D Startup Funding, VC Raise & Founder B2B Lead API](https://apify.com/mehdad-datalabs/sec-form-d-startup-funding-vc-b2b-lead-scraper)
 
-**3. Related API:** [SEC Form S-1 IPO Pipeline & Form 144 Insider Sale Notice API](https://apify.com/mehdad-datalabs/sec-ipo-s1-form144-insider-sale-scraper)
+**3. Related API:** [SEC Form N-PORT Mutual Fund & ETF Portfolio Holdings API](https://apify.com/mehdad-datalabs/sec-nport-etf-mutual-fund-holdings-xml-scraper)
 
 **4. Open-Source Python SDK & Full 41-API Directory on GitHub:** [https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite](https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite)
 
