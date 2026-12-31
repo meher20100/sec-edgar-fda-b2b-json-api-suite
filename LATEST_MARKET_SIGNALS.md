@@ -1,22 +1,22 @@
-# Automating US FDA New Drug (NDA) & Biologics (BLA) Biotech Catalysts in Python & Claude MCP (Dec 29, 2026)
+# Automating US FDA 510(k) Medical Device Clearances & MedTech B2B Contacts in Python & Claude MCP (Dec 31, 2026)
 
-Extracting and normalizing **US FDA New Drug (NDA) & Biologics (BLA) Biotech Catalysts** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **tracking FDA NDA, BLA, and ANDA drug approvals, Priority Review designations, and pharma sponsors**.
+Extracting and normalizing **US FDA 510(k) Medical Device Clearances & MedTech B2B Contacts** is one of the highest-leverage data pipelines for quantitative researchers, B2B growth engineers, and AI agent builders—especially for **capturing newly cleared medical devices along with the MedTech Applicant Company Name and Contact Person**.
 
-Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[FDA Drug Approvals, NDA/BLA Biotech Catalyst & Pharma API](https://apify.com/mehdad-datalabs/fda-drug-approvals-biotech-catalyst-pharma-b2b-scraper)** by **Mehdad DataLabs**.
+Instead of maintaining fragile local parsers or proxy networks, you can pull structured **JSON, CSV, or Excel** datasets in seconds using the **[FDA 510(k) Medical Device Clearances & MedTech B2B Lead API](https://apify.com/mehdad-datalabs/fda-510k-medical-device-clearances-medtech-b2b-scraper)** by **Mehdad DataLabs**.
 
 ---
 
-## Live Market & Regulatory Activity Snapshot (Dec 29, 2026)
+## Live Market & Regulatory Activity Snapshot (Dec 31, 2026)
 
-Here is a live sample of recent activity across tracked benchmark tickers (LLY, NVO, PFE, VRTX):
+Here is a live sample of recent activity across tracked benchmark tickers (ISRG, MDT, ABT, SYK):
 
-**1. ELI LILLY & Co (LLY)** — Industry: Pharmaceutical Preparations | Latest Filing: Form 4 (Filed: 2026-12-22)
+**1. INTUITIVE SURGICAL INC (ISRG)** — Industry: Orthopedic, Prosthetic & Surgical Appliances & Supplies | Latest Filing: Form 4 (Filed: 2026-12-16)
 
-**2. NOVO NORDISK A S (NVO)** — Industry: Pharmaceutical Preparations | Latest Filing: Form 6-K (Filed: 2026-12-23)
+**2. Medtronic plc (MDT)** — Industry: Electromedical & Electrotherapeutic Apparatus | Latest Filing: Form 4 (Filed: 2026-12-17)
 
-**3. PFIZER INC (PFE)** — Industry: Pharmaceutical Preparations | Latest Filing: Form 4 (Filed: 2026-12-17)
+**3. ABBOTT LABORATORIES (ABT)** — Industry: Pharmaceutical Preparations | Latest Filing: Form 4 (Filed: 2026-12-16)
 
-**4. VERTEX PHARMACEUTICALS INC / MA (VRTX)** — Industry: Pharmaceutical Preparations | Latest Filing: Form 4 (Filed: 2026-12-17)
+**4. STRYKER CORP (SYK)** — Industry: Surgical & Medical Instruments & Apparatus | Latest Filing: Form 4 (Filed: 2026-12-08)
 
 ---
 
@@ -28,7 +28,7 @@ Install the official Python client:
 pip install apify-client pandas
 ```
 
-Call the **[FDA Drug Approvals, NDA/BLA Biotech Catalyst & Pharma API](https://apify.com/mehdad-datalabs/fda-drug-approvals-biotech-catalyst-pharma-b2b-scraper)** endpoint directly from Python:
+Call the **[FDA 510(k) Medical Device Clearances & MedTech B2B Lead API](https://apify.com/mehdad-datalabs/fda-510k-medical-device-clearances-medtech-b2b-scraper)** endpoint directly from Python:
 
 ```python
 from apify_client import ApifyClient
@@ -37,7 +37,7 @@ import pandas as pd
 client = ApifyClient("YOUR_APIFY_API_TOKEN")
 
 # Run the Actor and wait for results
-run = client.actor("mehdad-datalabs/fda-drug-approvals-biotech-catalyst-pharma-b2b-scraper").call()
+run = client.actor("mehdad-datalabs/fda-510k-medical-device-clearances-medtech-b2b-scraper").call()
 
 # Load clean JSON records into a Pandas DataFrame
 items = client.dataset(run["defaultDatasetId"]).list_items().items
@@ -51,11 +51,11 @@ print(df.head())
 
 This Actor is natively compatible with Apify's **Model Context Protocol (MCP)** server (`@apify/actors-mcp-server`). You can also trigger it on a daily schedule inside **n8n, Make, Clay, or Zapier** to route real-time alerts into Slack, Telegram, HubSpot, or Google Sheets.
 
-**1. Live API Playground:** [FDA Drug Approvals, NDA/BLA Biotech Catalyst & Pharma API](https://apify.com/mehdad-datalabs/fda-drug-approvals-biotech-catalyst-pharma-b2b-scraper)
+**1. Live API Playground:** [FDA 510(k) Medical Device Clearances & MedTech B2B Lead API](https://apify.com/mehdad-datalabs/fda-510k-medical-device-clearances-medtech-b2b-scraper)
 
-**2. Related API:** [ClinicalTrials.gov Phase 1-3 Biotech Catalyst & B2B Lead API](https://apify.com/mehdad-datalabs/clinical-trials-biotech-catalyst-cro-b2b-lead-scraper)
+**2. Related API:** [FDA Drug, Device & Food Recall Enforcement & Legal Lead API](https://apify.com/mehdad-datalabs/fda-product-recalls-safety-enforcement-b2b-scraper)
 
-**3. Related API:** [FDA 510(k) Medical Device Clearances & MedTech B2B Lead API](https://apify.com/mehdad-datalabs/fda-510k-medical-device-clearances-medtech-b2b-scraper)
+**3. Related API:** [US Doctor, Dentist & Medical Clinic B2B Lead Scraper API](https://apify.com/mehdad-datalabs/us-doctor-dentist-clinic-healthcare-b2b-lead-scraper)
 
 **4. Open-Source Python SDK & Full 41-API Directory on GitHub:** [https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite](https://github.com/meher20100/sec-edgar-fda-b2b-json-api-suite)
 
